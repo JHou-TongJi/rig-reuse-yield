@@ -1,0 +1,176 @@
+{
+ "serve": [
+  {
+   "name": "CAM_BACK_LEFT",
+   "Y": 0.9928571428571429,
+   "frame_loss": 0.007142857142857143,
+   "sample_loss": 0.0,
+   "n": 37660,
+   "cov_R1": 0.9506500771604939,
+   "cov_R2": 0.9837596450617284
+  },
+  {
+   "name": "CAM_FRONT_LEFT",
+   "Y": 0.9916986614091522,
+   "frame_loss": 0.007159904534606206,
+   "sample_loss": 0.001141434056241569,
+   "n": 48185,
+   "cov_R1": 0.9767091049382716,
+   "cov_R2": 0.989567901234568
+  },
+  {
+   "name": "CAM_FRONT_RIGHT",
+   "Y": 0.9713658322353974,
+   "frame_loss": 0.02793148880105402,
+   "sample_loss": 0.0007026789635485288,
+   "n": 34155,
+   "cov_R1": 0.9727314814814815,
+   "cov_R2": 0.986346450617284
+  },
+  {
+   "name": "CAM_BACK_RIGHT",
+   "Y": 0.9805932414628067,
+   "frame_loss": 0.01940675853719332,
+   "sample_loss": 0.0,
+   "n": 28083,
+   "cov_R1": 0.8949266975308642,
+   "cov_R2": 0.9555015432098766
+  },
+  {
+   "name": "CAM_BACK",
+   "Y": 0.972384333072619,
+   "frame_loss": 0.02099753324108056,
+   "sample_loss": 0.0066181336863004635,
+   "n": 33242,
+   "cov_R1": 0.914278549382716,
+   "cov_R2": 0.9589043209876543
+  },
+  {
+   "name": "CAM_FRONT_WIDE",
+   "Y": 0.9428269168851479,
+   "frame_loss": 0.043788234211857784,
+   "sample_loss": 0.013384848902994342,
+   "n": 65223,
+   "cov_R1": 0.9882503858024692,
+   "cov_R2": 0.9939467592592592
+  },
+  {
+   "name": "CAM_FRONT_NARROW",
+   "Y": 0.9328429046037019,
+   "frame_loss": 0.0037968675842429997,
+   "sample_loss": 0.06336022781205505,
+   "n": 16856,
+   "cov_R1": 0.8876195987654321,
+   "cov_R2": 0.8983641975308642
+  }
+ ],
+ "solo": [
+  {
+   "name": "CAM_BACK_LEFT",
+   "Y1": 0.2202520385470719,
+   "Y2": 0.0,
+   "frame_loss": 0.7770496664195701,
+   "depth_loss": 0.002698295033358043,
+   "n": 33725
+  },
+  {
+   "name": "CAM_FRONT_LEFT",
+   "Y1": 0.48502584036397367,
+   "Y2": 0.018706656654445868,
+   "frame_loss": 0.47484429524272276,
+   "depth_loss": 0.030964265206060337,
+   "n": 45278
+  },
+  {
+   "name": "CAM_FRONT_RIGHT",
+   "Y1": 0.5060621460723101,
+   "Y2": 0.0220342674604327,
+   "frame_loss": 0.43545810948163205,
+   "depth_loss": 0.045992449542616526,
+   "n": 27548
+  },
+  {
+   "name": "CAM_BACK_RIGHT",
+   "Y1": 0.21561103336192497,
+   "Y2": 0.0,
+   "frame_loss": 0.7796036296329737,
+   "depth_loss": 0.00478533700510135,
+   "n": 22151
+  },
+  {
+   "name": "CAM_BACK",
+   "Y1": 0.0,
+   "Y2": 0.0,
+   "frame_loss": 0.4071232686499809,
+   "depth_loss": 0.17999097441594056,
+   "n": 28807
+  },
+  {
+   "name": "CAM_FRONT_WIDE",
+   "Y1": 0.07721558139111766,
+   "Y2": 0.0,
+   "frame_loss": 0.27187380601495553,
+   "depth_loss": 0.043702126885359245,
+   "n": 54963
+  },
+  {
+   "name": "CAM_FRONT_NARROW",
+   "Y1": 0.0,
+   "Y2": 0.0,
+   "frame_loss": 0.0,
+   "depth_loss": 0.5654689207430739,
+   "n": 15557
+  }
+ ],
+ "premium": [
+  {
+   "name": "CAM_BACK_LEFT",
+   "sigma": 0.772605104310071
+  },
+  {
+   "name": "CAM_FRONT_LEFT",
+   "sigma": 0.5066728210451785
+  },
+  {
+   "name": "CAM_FRONT_RIGHT",
+   "sigma": 0.46530368616308726
+  },
+  {
+   "name": "CAM_BACK_RIGHT",
+   "sigma": 0.7649822081008817
+  },
+  {
+   "name": "CAM_BACK",
+   "sigma": 0.972384333072619
+  },
+  {
+   "name": "CAM_FRONT_WIDE",
+   "sigma": 0.8656113354940302
+  },
+  {
+   "name": "CAM_FRONT_NARROW",
+   "sigma": 0.9328429046037019
+  }
+ ],
+ "premium_mean": 0.7543431989699386,
+ "premium_min": 0.46530368616308726,
+ "premium_max": 0.972384333072619,
+ "agree": {
+  "mae_R1": 0.041854481970150036,
+  "mae_R2": 0.02148273373381845,
+  "bias_R1": 0.028486162494891363,
+  "bias_R2": 0.0025968878035333193,
+  "r_R1": 0.20559183330106273,
+  "r_R2": 0.5495106827436047,
+  "spearman_R1": 0.14285714285714288,
+  "spearman_R2": 0.14285714285714288
+ },
+ "corpus": {
+  "mean": 0.834844634031086,
+  "median": 1.0,
+  "frac_unseen": 0.38420350196043374,
+  "max": 3,
+  "frac_double": 0.21089349800125162
+ },
+ "_note": "Reference values from the delivered target-frame sweep. The sweep itself is not redistributed; see docs/REPRODUCING.md to regenerate these from a local copy. The yield is reported with its known limitation: level agreement MAE 2.15 pts, ranking Spearman 0.14."
+}
