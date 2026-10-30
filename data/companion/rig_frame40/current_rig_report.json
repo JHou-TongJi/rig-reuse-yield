@@ -1,0 +1,1186 @@
+{
+ "ok": true,
+ "report": {
+  "T_L_R_view": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.04655000000000507
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    -0.06993000000000102
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.11087999999999591
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "all_final_visual_hole_free": true,
+  "camera_count": 7,
+  "contact_sheet": "/renders/20260818_173153_rig_e2643d_seven_camera_contact.jpg",
+  "elapsed_s": 91.64422917366028,
+  "failures": [],
+  "frame": 40,
+  "mean_coverage": 0.9666272597001765,
+  "mean_final_visual_coverage": 1.0,
+  "mean_unknown_coverage": 0.03343584656084656,
+  "mounts_R_Ci": "withheld: derived from source calibration not redistributed",
+  "record_id": "20260818_173153_rig_e2643d",
+  "rigid_constraint": "T_L_Ci_view = T_L_R_view @ T_R_Ci_mount",
+  "rows": [
+   {
+    "T_Ci_L_view": "withheld: derived from source calibration not redistributed",
+    "T_L_Ci_view": "withheld: derived from source calibration not redistributed",
+    "camera": "CAM_BACK_LEFT",
+    "candidate_coverage": {
+     "any_accepted": 0.9758429783950617,
+     "any_raw": 0.9757870370370371,
+     "current_accepted": 0.9426215277777777,
+     "current_raw": 0.9390740740740741,
+     "manifold_accepted": 0.009913194444444445,
+     "manifold_raw": 0.38662229938271603,
+     "multiview_accepted": 0.008279320987654321,
+     "multiview_raw": 0.24517168209876544,
+     "rig_multiview_accepted": 0.0028356481481481483,
+     "rig_multiview_raw": 0.14943672839506172,
+     "temporal_accepted": 0.012193287037037037,
+     "temporal_raw": 0.34129822530864196
+    },
+    "coverage": 0.9837596450617284,
+    "elapsed_s": 11.024157285690308,
+    "final_visual_coverage": 1.0,
+    "final_visual_hole_free": true,
+    "multiview_only_coverage": 0.008279320987654321,
+    "record_id": "20260818_173033_36cb8661",
+    "rig_multiview_guard": {
+     "accepted_components": 138,
+     "accepted_pixels": 182,
+     "camera": "CAM_BACK_LEFT",
+     "candidate_components": 749,
+     "candidate_pixels": 1470,
+     "depth_tolerance": "max(0.25m, 0.04 * depth)",
+     "enabled": true,
+     "link_radius_px": 2,
+     "minimum_boundary_pixels": 2,
+     "minimum_depth_agreement": 0.9,
+     "rejected_boundary_support_components": 15,
+     "rejected_depth_agreement_components": 569,
+     "rejected_no_boundary_components": 27
+    },
+    "rig_multiview_only_coverage": 0.0003510802469135803,
+    "se3_information_domain": {
+     "counts": {
+      "HARD_SE3": 47967,
+      "ROTATION_DOMINANT_FINITE": 61394,
+      "SO3_SKY": 28739,
+      "SOFT_SE3": 371964,
+      "VISUAL_ONLY_UNKNOWN": 8336
+     },
+     "domain_legend": {
+      "0": "VISUAL_ONLY_UNKNOWN",
+      "1": "HARD_SE3",
+      "2": "SOFT_SE3",
+      "3": "ROTATION_DOMINANT_FINITE",
+      "4": "SO3_SKY"
+     },
+     "enabled": true,
+     "exports_depth_pixels": 481325,
+     "fractions": {
+      "HARD_SE3": 0.09252893518518518,
+      "ROTATION_DOMINANT_FINITE": 0.11842978395061729,
+      "SO3_SKY": 0.05543788580246914,
+      "SOFT_SE3": 0.7175231481481481,
+      "VISUAL_ONLY_UNKNOWN": 0.016080246913580246
+     },
+     "generated_geometry_policy": "translation_weight=0; rotation_weight=0; exports_depth=false",
+     "pixel_uncertainty_median": 1.1226894855499268,
+     "rigid_renderable_pixels": 481325,
+     "rotation_weight_mean": 0.14651237428188324,
+     "se3_eligible_pixels": 481307,
+     "translation_weight_mean": 0.22618137300014496
+    },
+    "surfel_coverage": 0.9837364969135802,
+    "unknown_coverage": 0.016263503086419752,
+    "unknown_reason_counts": {
+     "CURRENT_REJECTED": 0,
+     "MANIFOLD_REJECTED": 66,
+     "MULTIVIEW_REJECTED": 331,
+     "NO_OBSERVATION": 6716,
+     "OTHER_UNKNOWN": 0,
+     "RASTER_SUPPORT_REJECTED": 915,
+     "TEMPORAL_REJECTED": 403
+    },
+    "unknown_reason_regions": {
+     "border_10pct": {
+      "pixels": 186624,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 12,
+       "MULTIVIEW_REJECTED": 96,
+       "NO_OBSERVATION": 4581,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 548,
+       "TEMPORAL_REJECTED": 5
+      },
+      "unknown_pixels": 5242,
+      "unknown_ratio": 0.028088563100137173
+     },
+     "far_neighborhood_gt_40m": {
+      "pixels": 126287,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 26,
+       "MULTIVIEW_REJECTED": 125,
+       "NO_OBSERVATION": 1261,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 158,
+       "TEMPORAL_REJECTED": 298
+      },
+      "unknown_pixels": 1868,
+      "unknown_ratio": 0.014791704609342213
+     },
+     "full": {
+      "pixels": 518400,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 66,
+       "MULTIVIEW_REJECTED": 331,
+       "NO_OBSERVATION": 6716,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 915,
+       "TEMPORAL_REJECTED": 403
+      },
+      "unknown_pixels": 8431,
+      "unknown_ratio": 0.016263503086419752
+     }
+    },
+    "urls": {
+     "ai_inpaint_mask": "/renders/20260818_173033_36cb8661_ai_inpaint_mask.jpg",
+     "ai_inpaint_mask_valid_crop": "/renders/20260818_173033_36cb8661_ai_inpaint_mask_valid_crop.jpg",
+     "comparison": "/renders/20260818_173033_36cb8661_comparison.jpg",
+     "depth_projection": "/renders/20260818_173033_36cb8661_depth_projection.jpg",
+     "distorted_comparison": "/renders/20260818_173033_36cb8661_distorted_comparison.jpg",
+     "distorted_comparison_valid_crop": "/renders/20260818_173033_36cb8661_distorted_comparison_valid_crop.jpg",
+     "distorted_final_pixel_diff": "/renders/20260818_173033_36cb8661_distorted_final_pixel_diff.jpg",
+     "distorted_final_pixel_diff_valid_crop": "/renders/20260818_173033_36cb8661_distorted_final_pixel_diff_valid_crop.jpg",
+     "final_distorted_polished": "/renders/20260818_173033_36cb8661_final_distorted_polished.jpg",
+     "final_distorted_pre_ai": "/renders/20260818_173033_36cb8661_final_distorted_pre_ai.jpg",
+     "final_distorted_pre_ai_valid_crop": "/renders/20260818_173033_36cb8661_final_distorted_pre_ai_valid_crop.jpg",
+     "final_distorted_rgb": "/renders/20260818_173033_36cb8661_final_distorted_rgb.jpg",
+     "final_distorted_valid_crop": "/renders/20260818_173033_36cb8661_final_distorted_valid_crop.jpg",
+     "final_hole_free_rgb": "/renders/20260818_173033_36cb8661_visual_compensation.jpg",
+     "gs_fill": "/renders/20260818_173033_36cb8661_gs_fill.jpg",
+     "gs_fill_depth": "/renders/20260818_173033_36cb8661_gs_fill_depth.jpg",
+     "hybrid_source_map": "/renders/20260818_173033_36cb8661_hybrid_source_map.jpg",
+     "lidar_projection": "/renders/20260818_173033_36cb8661_lidar_projection.jpg",
+     "reconstruction": "/renders/20260818_173033_36cb8661_reconstruction.jpg",
+     "reconstruction_depth": "/renders/20260818_173033_36cb8661_reconstruction_depth.jpg",
+     "reconstruction_depth_surfel": "/renders/20260818_173033_36cb8661_reconstruction_depth_surfel.jpg",
+     "reconstruction_distorted": "/renders/20260818_173033_36cb8661_reconstruction_distorted.jpg",
+     "reconstruction_distorted_valid_crop": "/renders/20260818_173033_36cb8661_reconstruction_distorted_valid_crop.jpg",
+     "reconstruction_surfel": "/renders/20260818_173033_36cb8661_reconstruction_surfel.jpg",
+     "rotation_weight_map": "/renders/20260818_173033_36cb8661_rotation_weight_map.jpg",
+     "se3_domain_map": "/renders/20260818_173033_36cb8661_se3_domain_map.jpg",
+     "source": "/renders/20260818_173033_36cb8661_source.jpg",
+     "source_distorted": "/renders/20260818_173033_36cb8661_source_distorted.jpg",
+     "source_distorted_valid_crop": "/renders/20260818_173033_36cb8661_source_distorted_valid_crop.jpg",
+     "translation_weight_map": "/renders/20260818_173033_36cb8661_translation_weight_map.jpg",
+     "unknown_reason_map": "/renders/20260818_173033_36cb8661_unknown_reason_map.jpg",
+     "visual_comparison": "/renders/20260818_173033_36cb8661_visual_comparison.jpg",
+     "visual_compensation": "/renders/20260818_173033_36cb8661_visual_compensation.jpg",
+     "visual_source_map": "/renders/20260818_173033_36cb8661_visual_source_map.jpg"
+    }
+   },
+   {
+    "T_Ci_L_view": "withheld: derived from source calibration not redistributed",
+    "T_L_Ci_view": "withheld: derived from source calibration not redistributed",
+    "camera": "CAM_FRONT_LEFT",
+    "candidate_coverage": {
+     "any_accepted": 0.982667824074074,
+     "any_raw": 0.9807851080246913,
+     "current_accepted": 0.949832175925926,
+     "current_raw": 0.9424826388888888,
+     "manifold_accepted": 0.008273533950617284,
+     "manifold_raw": 0.4711574074074074,
+     "multiview_accepted": 0.00968557098765432,
+     "multiview_raw": 0.4025597993827161,
+     "rig_multiview_accepted": 0.0015933641975308642,
+     "rig_multiview_raw": 0.19891589506172838,
+     "temporal_accepted": 0.01328317901234568,
+     "temporal_raw": 0.3619000771604938
+    },
+    "coverage": 0.989567901234568,
+    "elapsed_s": 8.489398956298828,
+    "final_visual_coverage": 1.0,
+    "final_visual_hole_free": true,
+    "multiview_only_coverage": 0.00968557098765432,
+    "record_id": "20260818_173041_f8693a97",
+    "rig_multiview_guard": {
+     "accepted_components": 179,
+     "accepted_pixels": 236,
+     "camera": "CAM_FRONT_LEFT",
+     "candidate_components": 524,
+     "candidate_pixels": 826,
+     "depth_tolerance": "max(0.25m, 0.04 * depth)",
+     "enabled": true,
+     "link_radius_px": 2,
+     "minimum_boundary_pixels": 2,
+     "minimum_depth_agreement": 0.9,
+     "rejected_boundary_support_components": 0,
+     "rejected_depth_agreement_components": 326,
+     "rejected_no_boundary_components": 19
+    },
+    "rig_multiview_only_coverage": 0.0004552469135802469,
+    "se3_information_domain": {
+     "counts": {
+      "HARD_SE3": 7512,
+      "ROTATION_DOMINANT_FINITE": 18941,
+      "SO3_SKY": 5715,
+      "SOFT_SE3": 480876,
+      "VISUAL_ONLY_UNKNOWN": 5356
+     },
+     "domain_legend": {
+      "0": "VISUAL_ONLY_UNKNOWN",
+      "1": "HARD_SE3",
+      "2": "SOFT_SE3",
+      "3": "ROTATION_DOMINANT_FINITE",
+      "4": "SO3_SKY"
+     },
+     "enabled": true,
+     "exports_depth_pixels": 507329,
+     "fractions": {
+      "HARD_SE3": 0.014490740740740742,
+      "ROTATION_DOMINANT_FINITE": 0.03653742283950617,
+      "SO3_SKY": 0.011024305555555556,
+      "SOFT_SE3": 0.9276157407407407,
+      "VISUAL_ONLY_UNKNOWN": 0.01033179012345679
+     },
+     "generated_geometry_policy": "translation_weight=0; rotation_weight=0; exports_depth=false",
+     "pixel_uncertainty_median": 1.224793553352356,
+     "rigid_renderable_pixels": 507329,
+     "rotation_weight_mean": 0.14574821293354034,
+     "se3_eligible_pixels": 507329,
+     "translation_weight_mean": 0.2849572002887726
+    },
+    "surfel_coverage": 0.9895216049382716,
+    "unknown_coverage": 0.010478395061728395,
+    "unknown_reason_counts": {
+     "CURRENT_REJECTED": 0,
+     "MANIFOLD_REJECTED": 87,
+     "MULTIVIEW_REJECTED": 335,
+     "NO_OBSERVATION": 4470,
+     "OTHER_UNKNOWN": 0,
+     "RASTER_SUPPORT_REJECTED": 425,
+     "TEMPORAL_REJECTED": 115
+    },
+    "unknown_reason_regions": {
+     "border_10pct": {
+      "pixels": 186624,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 45,
+       "MULTIVIEW_REJECTED": 133,
+       "NO_OBSERVATION": 2714,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 242,
+       "TEMPORAL_REJECTED": 8
+      },
+      "unknown_pixels": 3142,
+      "unknown_ratio": 0.01683599108367627
+     },
+     "far_neighborhood_gt_40m": {
+      "pixels": 36502,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 44,
+       "MULTIVIEW_REJECTED": 72,
+       "NO_OBSERVATION": 758,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 118,
+       "TEMPORAL_REJECTED": 44
+      },
+      "unknown_pixels": 1036,
+      "unknown_ratio": 0.028382006465399155
+     },
+     "full": {
+      "pixels": 518400,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 87,
+       "MULTIVIEW_REJECTED": 335,
+       "NO_OBSERVATION": 4470,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 425,
+       "TEMPORAL_REJECTED": 115
+      },
+      "unknown_pixels": 5432,
+      "unknown_ratio": 0.010478395061728395
+     }
+    },
+    "urls": {
+     "ai_inpaint_mask": "/renders/20260818_173041_f8693a97_ai_inpaint_mask.jpg",
+     "ai_inpaint_mask_valid_crop": "/renders/20260818_173041_f8693a97_ai_inpaint_mask_valid_crop.jpg",
+     "comparison": "/renders/20260818_173041_f8693a97_comparison.jpg",
+     "depth_projection": "/renders/20260818_173041_f8693a97_depth_projection.jpg",
+     "distorted_comparison": "/renders/20260818_173041_f8693a97_distorted_comparison.jpg",
+     "distorted_comparison_valid_crop": "/renders/20260818_173041_f8693a97_distorted_comparison_valid_crop.jpg",
+     "distorted_final_pixel_diff": "/renders/20260818_173041_f8693a97_distorted_final_pixel_diff.jpg",
+     "distorted_final_pixel_diff_valid_crop": "/renders/20260818_173041_f8693a97_distorted_final_pixel_diff_valid_crop.jpg",
+     "final_distorted_polished": "/renders/20260818_173041_f8693a97_final_distorted_polished.jpg",
+     "final_distorted_pre_ai": "/renders/20260818_173041_f8693a97_final_distorted_pre_ai.jpg",
+     "final_distorted_pre_ai_valid_crop": "/renders/20260818_173041_f8693a97_final_distorted_pre_ai_valid_crop.jpg",
+     "final_distorted_rgb": "/renders/20260818_173041_f8693a97_final_distorted_rgb.jpg",
+     "final_distorted_valid_crop": "/renders/20260818_173041_f8693a97_final_distorted_valid_crop.jpg",
+     "final_hole_free_rgb": "/renders/20260818_173041_f8693a97_visual_compensation.jpg",
+     "gs_fill": "/renders/20260818_173041_f8693a97_gs_fill.jpg",
+     "gs_fill_depth": "/renders/20260818_173041_f8693a97_gs_fill_depth.jpg",
+     "hybrid_source_map": "/renders/20260818_173041_f8693a97_hybrid_source_map.jpg",
+     "lidar_projection": "/renders/20260818_173041_f8693a97_lidar_projection.jpg",
+     "reconstruction": "/renders/20260818_173041_f8693a97_reconstruction.jpg",
+     "reconstruction_depth": "/renders/20260818_173041_f8693a97_reconstruction_depth.jpg",
+     "reconstruction_depth_surfel": "/renders/20260818_173041_f8693a97_reconstruction_depth_surfel.jpg",
+     "reconstruction_distorted": "/renders/20260818_173041_f8693a97_reconstruction_distorted.jpg",
+     "reconstruction_distorted_valid_crop": "/renders/20260818_173041_f8693a97_reconstruction_distorted_valid_crop.jpg",
+     "reconstruction_surfel": "/renders/20260818_173041_f8693a97_reconstruction_surfel.jpg",
+     "rotation_weight_map": "/renders/20260818_173041_f8693a97_rotation_weight_map.jpg",
+     "se3_domain_map": "/renders/20260818_173041_f8693a97_se3_domain_map.jpg",
+     "source": "/renders/20260818_173041_f8693a97_source.jpg",
+     "source_distorted": "/renders/20260818_173041_f8693a97_source_distorted.jpg",
+     "source_distorted_valid_crop": "/renders/20260818_173041_f8693a97_source_distorted_valid_crop.jpg",
+     "translation_weight_map": "/renders/20260818_173041_f8693a97_translation_weight_map.jpg",
+     "unknown_reason_map": "/renders/20260818_173041_f8693a97_unknown_reason_map.jpg",
+     "visual_comparison": "/renders/20260818_173041_f8693a97_visual_comparison.jpg",
+     "visual_compensation": "/renders/20260818_173041_f8693a97_visual_compensation.jpg",
+     "visual_source_map": "/renders/20260818_173041_f8693a97_visual_source_map.jpg"
+    }
+   },
+   {
+    "T_Ci_L_view": "withheld: derived from source calibration not redistributed",
+    "T_L_Ci_view": "withheld: derived from source calibration not redistributed",
+    "camera": "CAM_FRONT_RIGHT",
+    "candidate_coverage": {
+     "any_accepted": 0.9749151234567901,
+     "any_raw": 0.9671084104938271,
+     "current_accepted": 0.9432581018518519,
+     "current_raw": 0.9269212962962963,
+     "manifold_accepted": 0.008269675925925925,
+     "manifold_raw": 0.31583333333333335,
+     "multiview_accepted": 0.007885802469135802,
+     "multiview_raw": 0.3126851851851852,
+     "rig_multiview_accepted": 0.0030613425925925925,
+     "rig_multiview_raw": 0.20394675925925926,
+     "temporal_accepted": 0.01244020061728395,
+     "temporal_raw": 0.27326003086419753
+    },
+    "coverage": 0.986346450617284,
+    "elapsed_s": 12.620320796966553,
+    "final_visual_coverage": 1.0,
+    "final_visual_hole_free": true,
+    "multiview_only_coverage": 0.007885802469135802,
+    "record_id": "20260818_173054_d8841a3c",
+    "rig_multiview_guard": {
+     "accepted_components": 361,
+     "accepted_pixels": 508,
+     "camera": "CAM_FRONT_RIGHT",
+     "candidate_components": 1207,
+     "candidate_pixels": 1587,
+     "depth_tolerance": "max(0.25m, 0.04 * depth)",
+     "enabled": true,
+     "link_radius_px": 2,
+     "minimum_boundary_pixels": 2,
+     "minimum_depth_agreement": 0.9,
+     "rejected_boundary_support_components": 4,
+     "rejected_depth_agreement_components": 814,
+     "rejected_no_boundary_components": 28
+    },
+    "rig_multiview_only_coverage": 0.0009799382716049383,
+    "se3_information_domain": {
+     "counts": {
+      "HARD_SE3": 11326,
+      "ROTATION_DOMINANT_FINITE": 25604,
+      "SO3_SKY": 103570,
+      "SOFT_SE3": 371872,
+      "VISUAL_ONLY_UNKNOWN": 6028
+     },
+     "domain_legend": {
+      "0": "VISUAL_ONLY_UNKNOWN",
+      "1": "HARD_SE3",
+      "2": "SOFT_SE3",
+      "3": "ROTATION_DOMINANT_FINITE",
+      "4": "SO3_SKY"
+     },
+     "enabled": true,
+     "exports_depth_pixels": 408802,
+     "fractions": {
+      "HARD_SE3": 0.021847993827160492,
+      "ROTATION_DOMINANT_FINITE": 0.04939043209876543,
+      "SO3_SKY": 0.19978780864197532,
+      "SOFT_SE3": 0.7173456790123457,
+      "VISUAL_ONLY_UNKNOWN": 0.011628086419753086
+     },
+     "generated_geometry_policy": "translation_weight=0; rotation_weight=0; exports_depth=false",
+     "pixel_uncertainty_median": 1.2217910289764404,
+     "rigid_renderable_pixels": 408802,
+     "rotation_weight_mean": 0.13388743996620178,
+     "se3_eligible_pixels": 408568,
+     "translation_weight_mean": 0.21547693014144897
+    },
+    "surfel_coverage": 0.986340663580247,
+    "unknown_coverage": 0.013659336419753086,
+    "unknown_reason_counts": {
+     "CURRENT_REJECTED": 0,
+     "MANIFOLD_REJECTED": 81,
+     "MULTIVIEW_REJECTED": 278,
+     "NO_OBSERVATION": 5859,
+     "OTHER_UNKNOWN": 0,
+     "RASTER_SUPPORT_REJECTED": 722,
+     "TEMPORAL_REJECTED": 141
+    },
+    "unknown_reason_regions": {
+     "border_10pct": {
+      "pixels": 186624,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 37,
+       "MULTIVIEW_REJECTED": 100,
+       "NO_OBSERVATION": 2450,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 221,
+       "TEMPORAL_REJECTED": 8
+      },
+      "unknown_pixels": 2816,
+      "unknown_ratio": 0.015089163237311385
+     },
+     "far_neighborhood_gt_40m": {
+      "pixels": 59478,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 27,
+       "MULTIVIEW_REJECTED": 63,
+       "NO_OBSERVATION": 649,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 40,
+       "TEMPORAL_REJECTED": 76
+      },
+      "unknown_pixels": 855,
+      "unknown_ratio": 0.014375063048522143
+     },
+     "full": {
+      "pixels": 518400,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 81,
+       "MULTIVIEW_REJECTED": 278,
+       "NO_OBSERVATION": 5859,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 722,
+       "TEMPORAL_REJECTED": 141
+      },
+      "unknown_pixels": 7081,
+      "unknown_ratio": 0.013659336419753086
+     }
+    },
+    "urls": {
+     "ai_inpaint_mask": "/renders/20260818_173054_d8841a3c_ai_inpaint_mask.jpg",
+     "ai_inpaint_mask_valid_crop": "/renders/20260818_173054_d8841a3c_ai_inpaint_mask_valid_crop.jpg",
+     "comparison": "/renders/20260818_173054_d8841a3c_comparison.jpg",
+     "depth_projection": "/renders/20260818_173054_d8841a3c_depth_projection.jpg",
+     "distorted_comparison": "/renders/20260818_173054_d8841a3c_distorted_comparison.jpg",
+     "distorted_comparison_valid_crop": "/renders/20260818_173054_d8841a3c_distorted_comparison_valid_crop.jpg",
+     "distorted_final_pixel_diff": "/renders/20260818_173054_d8841a3c_distorted_final_pixel_diff.jpg",
+     "distorted_final_pixel_diff_valid_crop": "/renders/20260818_173054_d8841a3c_distorted_final_pixel_diff_valid_crop.jpg",
+     "final_distorted_polished": "/renders/20260818_173054_d8841a3c_final_distorted_polished.jpg",
+     "final_distorted_pre_ai": "/renders/20260818_173054_d8841a3c_final_distorted_pre_ai.jpg",
+     "final_distorted_pre_ai_valid_crop": "/renders/20260818_173054_d8841a3c_final_distorted_pre_ai_valid_crop.jpg",
+     "final_distorted_rgb": "/renders/20260818_173054_d8841a3c_final_distorted_rgb.jpg",
+     "final_distorted_valid_crop": "/renders/20260818_173054_d8841a3c_final_distorted_valid_crop.jpg",
+     "final_hole_free_rgb": "/renders/20260818_173054_d8841a3c_visual_compensation.jpg",
+     "gs_fill": "/renders/20260818_173054_d8841a3c_gs_fill.jpg",
+     "gs_fill_depth": "/renders/20260818_173054_d8841a3c_gs_fill_depth.jpg",
+     "hybrid_source_map": "/renders/20260818_173054_d8841a3c_hybrid_source_map.jpg",
+     "lidar_projection": "/renders/20260818_173054_d8841a3c_lidar_projection.jpg",
+     "reconstruction": "/renders/20260818_173054_d8841a3c_reconstruction.jpg",
+     "reconstruction_depth": "/renders/20260818_173054_d8841a3c_reconstruction_depth.jpg",
+     "reconstruction_depth_surfel": "/renders/20260818_173054_d8841a3c_reconstruction_depth_surfel.jpg",
+     "reconstruction_distorted": "/renders/20260818_173054_d8841a3c_reconstruction_distorted.jpg",
+     "reconstruction_distorted_valid_crop": "/renders/20260818_173054_d8841a3c_reconstruction_distorted_valid_crop.jpg",
+     "reconstruction_surfel": "/renders/20260818_173054_d8841a3c_reconstruction_surfel.jpg",
+     "rotation_weight_map": "/renders/20260818_173054_d8841a3c_rotation_weight_map.jpg",
+     "se3_domain_map": "/renders/20260818_173054_d8841a3c_se3_domain_map.jpg",
+     "source": "/renders/20260818_173054_d8841a3c_source.jpg",
+     "source_distorted": "/renders/20260818_173054_d8841a3c_source_distorted.jpg",
+     "source_distorted_valid_crop": "/renders/20260818_173054_d8841a3c_source_distorted_valid_crop.jpg",
+     "translation_weight_map": "/renders/20260818_173054_d8841a3c_translation_weight_map.jpg",
+     "unknown_reason_map": "/renders/20260818_173054_d8841a3c_unknown_reason_map.jpg",
+     "visual_comparison": "/renders/20260818_173054_d8841a3c_visual_comparison.jpg",
+     "visual_compensation": "/renders/20260818_173054_d8841a3c_visual_compensation.jpg",
+     "visual_source_map": "/renders/20260818_173054_d8841a3c_visual_source_map.jpg"
+    }
+   },
+   {
+    "T_Ci_L_view": "withheld: derived from source calibration not redistributed",
+    "T_L_Ci_view": "withheld: derived from source calibration not redistributed",
+    "camera": "CAM_BACK_RIGHT",
+    "candidate_coverage": {
+     "any_accepted": 0.9447935956790123,
+     "any_raw": 0.9450790895061728,
+     "current_accepted": 0.8996103395061729,
+     "current_raw": 0.8906423611111111,
+     "manifold_accepted": 0.011670524691358024,
+     "manifold_raw": 0.2932908950617284,
+     "multiview_accepted": 0.00962770061728395,
+     "multiview_raw": 0.21028935185185185,
+     "rig_multiview_accepted": 0.004625771604938271,
+     "rig_multiview_raw": 0.14404899691358025,
+     "temporal_accepted": 0.01925925925925926,
+     "temporal_raw": 0.28684027777777776
+    },
+    "coverage": 0.9555015432098766,
+    "elapsed_s": 22.21693992614746,
+    "final_visual_coverage": 1.0,
+    "final_visual_hole_free": true,
+    "multiview_only_coverage": 0.00962770061728395,
+    "record_id": "20260818_173116_00892374",
+    "rig_multiview_guard": {
+     "accepted_components": 208,
+     "accepted_pixels": 296,
+     "camera": "CAM_BACK_RIGHT",
+     "candidate_components": 1554,
+     "candidate_pixels": 2398,
+     "depth_tolerance": "max(0.25m, 0.04 * depth)",
+     "enabled": true,
+     "link_radius_px": 2,
+     "minimum_boundary_pixels": 2,
+     "minimum_depth_agreement": 0.9,
+     "rejected_boundary_support_components": 8,
+     "rejected_depth_agreement_components": 1308,
+     "rejected_no_boundary_components": 30
+    },
+    "rig_multiview_only_coverage": 0.0005709876543209877,
+    "se3_information_domain": {
+     "counts": {
+      "HARD_SE3": 44618,
+      "ROTATION_DOMINANT_FINITE": 32997,
+      "SO3_SKY": 61384,
+      "SOFT_SE3": 357773,
+      "VISUAL_ONLY_UNKNOWN": 21628
+     },
+     "domain_legend": {
+      "0": "VISUAL_ONLY_UNKNOWN",
+      "1": "HARD_SE3",
+      "2": "SOFT_SE3",
+      "3": "ROTATION_DOMINANT_FINITE",
+      "4": "SO3_SKY"
+     },
+     "enabled": true,
+     "exports_depth_pixels": 435388,
+     "fractions": {
+      "HARD_SE3": 0.08606867283950617,
+      "ROTATION_DOMINANT_FINITE": 0.06365162037037037,
+      "SO3_SKY": 0.1184104938271605,
+      "SOFT_SE3": 0.6901485339506173,
+      "VISUAL_ONLY_UNKNOWN": 0.04172067901234568
+     },
+     "generated_geometry_policy": "translation_weight=0; rotation_weight=0; exports_depth=false",
+     "pixel_uncertainty_median": 1.1769459247589111,
+     "rigid_renderable_pixels": 435388,
+     "rotation_weight_mean": 0.13684816658496857,
+     "se3_eligible_pixels": 434900,
+     "translation_weight_mean": 0.22494761645793915
+    },
+    "surfel_coverage": 0.9554475308641975,
+    "unknown_coverage": 0.04455246913580247,
+    "unknown_reason_counts": {
+     "CURRENT_REJECTED": 0,
+     "MANIFOLD_REJECTED": 229,
+     "MULTIVIEW_REJECTED": 901,
+     "NO_OBSERVATION": 19148,
+     "OTHER_UNKNOWN": 0,
+     "RASTER_SUPPORT_REJECTED": 1594,
+     "TEMPORAL_REJECTED": 1224
+    },
+    "unknown_reason_regions": {
+     "border_10pct": {
+      "pixels": 186624,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 51,
+       "MULTIVIEW_REJECTED": 188,
+       "NO_OBSERVATION": 7885,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 638,
+       "TEMPORAL_REJECTED": 74
+      },
+      "unknown_pixels": 8836,
+      "unknown_ratio": 0.04734653635116598
+     },
+     "far_neighborhood_gt_40m": {
+      "pixels": 159489,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 147,
+       "MULTIVIEW_REJECTED": 516,
+       "NO_OBSERVATION": 10202,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 528,
+       "TEMPORAL_REJECTED": 841
+      },
+      "unknown_pixels": 12234,
+      "unknown_ratio": 0.07670748452871358
+     },
+     "full": {
+      "pixels": 518400,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 229,
+       "MULTIVIEW_REJECTED": 901,
+       "NO_OBSERVATION": 19148,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 1594,
+       "TEMPORAL_REJECTED": 1224
+      },
+      "unknown_pixels": 23096,
+      "unknown_ratio": 0.04455246913580247
+     }
+    },
+    "urls": {
+     "ai_inpaint_mask": "/renders/20260818_173116_00892374_ai_inpaint_mask.jpg",
+     "ai_inpaint_mask_valid_crop": "/renders/20260818_173116_00892374_ai_inpaint_mask_valid_crop.jpg",
+     "comparison": "/renders/20260818_173116_00892374_comparison.jpg",
+     "depth_projection": "/renders/20260818_173116_00892374_depth_projection.jpg",
+     "distorted_comparison": "/renders/20260818_173116_00892374_distorted_comparison.jpg",
+     "distorted_comparison_valid_crop": "/renders/20260818_173116_00892374_distorted_comparison_valid_crop.jpg",
+     "distorted_final_pixel_diff": "/renders/20260818_173116_00892374_distorted_final_pixel_diff.jpg",
+     "distorted_final_pixel_diff_valid_crop": "/renders/20260818_173116_00892374_distorted_final_pixel_diff_valid_crop.jpg",
+     "final_distorted_polished": "/renders/20260818_173116_00892374_final_distorted_polished.jpg",
+     "final_distorted_pre_ai": "/renders/20260818_173116_00892374_final_distorted_pre_ai.jpg",
+     "final_distorted_pre_ai_valid_crop": "/renders/20260818_173116_00892374_final_distorted_pre_ai_valid_crop.jpg",
+     "final_distorted_rgb": "/renders/20260818_173116_00892374_final_distorted_rgb.jpg",
+     "final_distorted_valid_crop": "/renders/20260818_173116_00892374_final_distorted_valid_crop.jpg",
+     "final_hole_free_rgb": "/renders/20260818_173116_00892374_visual_compensation.jpg",
+     "gs_fill": "/renders/20260818_173116_00892374_gs_fill.jpg",
+     "gs_fill_depth": "/renders/20260818_173116_00892374_gs_fill_depth.jpg",
+     "hybrid_source_map": "/renders/20260818_173116_00892374_hybrid_source_map.jpg",
+     "lidar_projection": "/renders/20260818_173116_00892374_lidar_projection.jpg",
+     "reconstruction": "/renders/20260818_173116_00892374_reconstruction.jpg",
+     "reconstruction_depth": "/renders/20260818_173116_00892374_reconstruction_depth.jpg",
+     "reconstruction_depth_surfel": "/renders/20260818_173116_00892374_reconstruction_depth_surfel.jpg",
+     "reconstruction_distorted": "/renders/20260818_173116_00892374_reconstruction_distorted.jpg",
+     "reconstruction_distorted_valid_crop": "/renders/20260818_173116_00892374_reconstruction_distorted_valid_crop.jpg",
+     "reconstruction_surfel": "/renders/20260818_173116_00892374_reconstruction_surfel.jpg",
+     "rotation_weight_map": "/renders/20260818_173116_00892374_rotation_weight_map.jpg",
+     "se3_domain_map": "/renders/20260818_173116_00892374_se3_domain_map.jpg",
+     "source": "/renders/20260818_173116_00892374_source.jpg",
+     "source_distorted": "/renders/20260818_173116_00892374_source_distorted.jpg",
+     "source_distorted_valid_crop": "/renders/20260818_173116_00892374_source_distorted_valid_crop.jpg",
+     "translation_weight_map": "/renders/20260818_173116_00892374_translation_weight_map.jpg",
+     "unknown_reason_map": "/renders/20260818_173116_00892374_unknown_reason_map.jpg",
+     "visual_comparison": "/renders/20260818_173116_00892374_visual_comparison.jpg",
+     "visual_compensation": "/renders/20260818_173116_00892374_visual_compensation.jpg",
+     "visual_source_map": "/renders/20260818_173116_00892374_visual_source_map.jpg"
+    }
+   },
+   {
+    "T_Ci_L_view": "withheld: derived from source calibration not redistributed",
+    "T_L_Ci_view": "withheld: derived from source calibration not redistributed",
+    "camera": "CAM_BACK",
+    "candidate_coverage": {
+     "any_accepted": 0.9504108796296297,
+     "any_raw": 0.9497762345679013,
+     "current_accepted": 0.9135262345679013,
+     "current_raw": 0.9073861882716049,
+     "manifold_accepted": 0.008933256172839505,
+     "manifold_raw": 0.2851929012345679,
+     "multiview_accepted": 0.014743441358024691,
+     "multiview_raw": 0.35257523148148145,
+     "rig_multiview_accepted": 0.0016068672839506172,
+     "rig_multiview_raw": 0.07324652777777778,
+     "temporal_accepted": 0.01160108024691358,
+     "temporal_raw": 0.2914621913580247
+    },
+    "coverage": 0.9589043209876543,
+    "elapsed_s": 10.907310485839844,
+    "final_visual_coverage": 1.0,
+    "final_visual_hole_free": true,
+    "multiview_only_coverage": 0.014743441358024691,
+    "record_id": "20260818_173127_c573b306",
+    "rig_multiview_guard": {
+     "accepted_components": 145,
+     "accepted_pixels": 149,
+     "camera": "CAM_BACK",
+     "candidate_components": 762,
+     "candidate_pixels": 833,
+     "depth_tolerance": "max(0.25m, 0.04 * depth)",
+     "enabled": true,
+     "link_radius_px": 2,
+     "minimum_boundary_pixels": 2,
+     "minimum_depth_agreement": 0.9,
+     "rejected_boundary_support_components": 2,
+     "rejected_depth_agreement_components": 541,
+     "rejected_no_boundary_components": 74
+    },
+    "rig_multiview_only_coverage": 0.0002874228395061728,
+    "se3_information_domain": {
+     "counts": {
+      "HARD_SE3": 9885,
+      "ROTATION_DOMINANT_FINITE": 51086,
+      "SO3_SKY": 14511,
+      "SOFT_SE3": 422779,
+      "VISUAL_ONLY_UNKNOWN": 20139
+     },
+     "domain_legend": {
+      "0": "VISUAL_ONLY_UNKNOWN",
+      "1": "HARD_SE3",
+      "2": "SOFT_SE3",
+      "3": "ROTATION_DOMINANT_FINITE",
+      "4": "SO3_SKY"
+     },
+     "enabled": true,
+     "exports_depth_pixels": 483750,
+     "fractions": {
+      "HARD_SE3": 0.019068287037037036,
+      "ROTATION_DOMINANT_FINITE": 0.09854552469135802,
+      "SO3_SKY": 0.027991898148148148,
+      "SOFT_SE3": 0.8155459104938272,
+      "VISUAL_ONLY_UNKNOWN": 0.03884837962962963
+     },
+     "generated_geometry_policy": "translation_weight=0; rotation_weight=0; exports_depth=false",
+     "pixel_uncertainty_median": 1.5897793769836426,
+     "rigid_renderable_pixels": 483750,
+     "rotation_weight_mean": 0.1652243286371231,
+     "se3_eligible_pixels": 483750,
+     "translation_weight_mean": 0.18635432422161102
+    },
+    "surfel_coverage": 0.9588580246913581,
+    "unknown_coverage": 0.04114197530864198,
+    "unknown_reason_counts": {
+     "CURRENT_REJECTED": 0,
+     "MANIFOLD_REJECTED": 189,
+     "MULTIVIEW_REJECTED": 614,
+     "NO_OBSERVATION": 19741,
+     "OTHER_UNKNOWN": 0,
+     "RASTER_SUPPORT_REJECTED": 574,
+     "TEMPORAL_REJECTED": 210
+    },
+    "unknown_reason_regions": {
+     "border_10pct": {
+      "pixels": 186624,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 28,
+       "MULTIVIEW_REJECTED": 85,
+       "NO_OBSERVATION": 6996,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 301,
+       "TEMPORAL_REJECTED": 13
+      },
+      "unknown_pixels": 7423,
+      "unknown_ratio": 0.039775162894375854
+     },
+     "far_neighborhood_gt_40m": {
+      "pixels": 150221,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 94,
+       "MULTIVIEW_REJECTED": 332,
+       "NO_OBSERVATION": 8580,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 207,
+       "TEMPORAL_REJECTED": 189
+      },
+      "unknown_pixels": 9402,
+      "unknown_ratio": 0.06258778732667204
+     },
+     "full": {
+      "pixels": 518400,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 189,
+       "MULTIVIEW_REJECTED": 614,
+       "NO_OBSERVATION": 19741,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 574,
+       "TEMPORAL_REJECTED": 210
+      },
+      "unknown_pixels": 21328,
+      "unknown_ratio": 0.04114197530864198
+     }
+    },
+    "urls": {
+     "ai_inpaint_mask": "/renders/20260818_173127_c573b306_ai_inpaint_mask.jpg",
+     "ai_inpaint_mask_valid_crop": "/renders/20260818_173127_c573b306_ai_inpaint_mask_valid_crop.jpg",
+     "comparison": "/renders/20260818_173127_c573b306_comparison.jpg",
+     "depth_projection": "/renders/20260818_173127_c573b306_depth_projection.jpg",
+     "distorted_comparison": "/renders/20260818_173127_c573b306_distorted_comparison.jpg",
+     "distorted_comparison_valid_crop": "/renders/20260818_173127_c573b306_distorted_comparison_valid_crop.jpg",
+     "distorted_final_pixel_diff": "/renders/20260818_173127_c573b306_distorted_final_pixel_diff.jpg",
+     "distorted_final_pixel_diff_valid_crop": "/renders/20260818_173127_c573b306_distorted_final_pixel_diff_valid_crop.jpg",
+     "final_distorted_polished": "/renders/20260818_173127_c573b306_final_distorted_polished.jpg",
+     "final_distorted_pre_ai": "/renders/20260818_173127_c573b306_final_distorted_pre_ai.jpg",
+     "final_distorted_pre_ai_valid_crop": "/renders/20260818_173127_c573b306_final_distorted_pre_ai_valid_crop.jpg",
+     "final_distorted_rgb": "/renders/20260818_173127_c573b306_final_distorted_rgb.jpg",
+     "final_distorted_valid_crop": "/renders/20260818_173127_c573b306_final_distorted_valid_crop.jpg",
+     "final_hole_free_rgb": "/renders/20260818_173127_c573b306_visual_compensation.jpg",
+     "gs_fill": "/renders/20260818_173127_c573b306_gs_fill.jpg",
+     "gs_fill_depth": "/renders/20260818_173127_c573b306_gs_fill_depth.jpg",
+     "hybrid_source_map": "/renders/20260818_173127_c573b306_hybrid_source_map.jpg",
+     "lidar_projection": "/renders/20260818_173127_c573b306_lidar_projection.jpg",
+     "reconstruction": "/renders/20260818_173127_c573b306_reconstruction.jpg",
+     "reconstruction_depth": "/renders/20260818_173127_c573b306_reconstruction_depth.jpg",
+     "reconstruction_depth_surfel": "/renders/20260818_173127_c573b306_reconstruction_depth_surfel.jpg",
+     "reconstruction_distorted": "/renders/20260818_173127_c573b306_reconstruction_distorted.jpg",
+     "reconstruction_distorted_valid_crop": "/renders/20260818_173127_c573b306_reconstruction_distorted_valid_crop.jpg",
+     "reconstruction_surfel": "/renders/20260818_173127_c573b306_reconstruction_surfel.jpg",
+     "rotation_weight_map": "/renders/20260818_173127_c573b306_rotation_weight_map.jpg",
+     "se3_domain_map": "/renders/20260818_173127_c573b306_se3_domain_map.jpg",
+     "source": "/renders/20260818_173127_c573b306_source.jpg",
+     "source_distorted": "/renders/20260818_173127_c573b306_source_distorted.jpg",
+     "source_distorted_valid_crop": "/renders/20260818_173127_c573b306_source_distorted_valid_crop.jpg",
+     "translation_weight_map": "/renders/20260818_173127_c573b306_translation_weight_map.jpg",
+     "unknown_reason_map": "/renders/20260818_173127_c573b306_unknown_reason_map.jpg",
+     "visual_comparison": "/renders/20260818_173127_c573b306_visual_comparison.jpg",
+     "visual_compensation": "/renders/20260818_173127_c573b306_visual_compensation.jpg",
+     "visual_source_map": "/renders/20260818_173127_c573b306_visual_source_map.jpg"
+    }
+   },
+   {
+    "T_Ci_L_view": "withheld: derived from source calibration not redistributed",
+    "T_L_Ci_view": "withheld: derived from source calibration not redistributed",
+    "camera": "CAM_FRONT_WIDE",
+    "candidate_coverage": {
+     "any_accepted": 0.9871354166666667,
+     "any_raw": 0.9731867283950617,
+     "current_accepted": 0.9470138888888889,
+     "current_raw": 0.9236651234567901,
+     "manifold_accepted": 0.007081404320987654,
+     "manifold_raw": 0.4607291666666667,
+     "multiview_accepted": 0.014905478395061728,
+     "multiview_raw": 0.508485725308642,
+     "rig_multiview_accepted": 0.0017631172839506174,
+     "rig_multiview_raw": 0.23804783950617284,
+     "temporal_accepted": 0.016371527777777777,
+     "temporal_raw": 0.38883680555555555
+    },
+    "coverage": 0.9939467592592592,
+    "elapsed_s": 8.686898946762085,
+    "final_visual_coverage": 1.0,
+    "final_visual_hole_free": true,
+    "multiview_only_coverage": 0.014905478395061728,
+    "record_id": "20260818_173136_163e5094",
+    "rig_multiview_guard": {
+     "accepted_components": 518,
+     "accepted_pixels": 664,
+     "camera": "CAM_FRONT_WIDE",
+     "candidate_components": 723,
+     "candidate_pixels": 914,
+     "depth_tolerance": "max(0.25m, 0.04 * depth)",
+     "enabled": true,
+     "link_radius_px": 2,
+     "minimum_boundary_pixels": 2,
+     "minimum_depth_agreement": 0.75,
+     "rejected_boundary_support_components": 6,
+     "rejected_depth_agreement_components": 176,
+     "rejected_no_boundary_components": 23
+    },
+    "rig_multiview_only_coverage": 0.0012808641975308641,
+    "se3_information_domain": {
+     "counts": {
+      "HARD_SE3": 15130,
+      "ROTATION_DOMINANT_FINITE": 22003,
+      "SO3_SKY": 74416,
+      "SOFT_SE3": 404391,
+      "VISUAL_ONLY_UNKNOWN": 2460
+     },
+     "domain_legend": {
+      "0": "VISUAL_ONLY_UNKNOWN",
+      "1": "HARD_SE3",
+      "2": "SOFT_SE3",
+      "3": "ROTATION_DOMINANT_FINITE",
+      "4": "SO3_SKY"
+     },
+     "enabled": true,
+     "exports_depth_pixels": 441524,
+     "fractions": {
+      "HARD_SE3": 0.029185956790123455,
+      "ROTATION_DOMINANT_FINITE": 0.042444058641975306,
+      "SO3_SKY": 0.1435493827160494,
+      "SOFT_SE3": 0.7800752314814815,
+      "VISUAL_ONLY_UNKNOWN": 0.00474537037037037
+     },
+     "generated_geometry_policy": "translation_weight=0; rotation_weight=0; exports_depth=false",
+     "pixel_uncertainty_median": 1.166534662246704,
+     "rigid_renderable_pixels": 441524,
+     "rotation_weight_mean": 0.13882361352443695,
+     "se3_eligible_pixels": 441491,
+     "translation_weight_mean": 0.25999245047569275
+    },
+    "surfel_coverage": 0.9939390432098766,
+    "unknown_coverage": 0.006060956790123456,
+    "unknown_reason_counts": {
+     "CURRENT_REJECTED": 0,
+     "MANIFOLD_REJECTED": 38,
+     "MULTIVIEW_REJECTED": 51,
+     "NO_OBSERVATION": 2852,
+     "OTHER_UNKNOWN": 0,
+     "RASTER_SUPPORT_REJECTED": 185,
+     "TEMPORAL_REJECTED": 16
+    },
+    "unknown_reason_regions": {
+     "border_10pct": {
+      "pixels": 186624,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 8,
+       "MULTIVIEW_REJECTED": 19,
+       "NO_OBSERVATION": 1468,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 85,
+       "TEMPORAL_REJECTED": 5
+      },
+      "unknown_pixels": 1585,
+      "unknown_ratio": 0.00849301268861454
+     },
+     "far_neighborhood_gt_40m": {
+      "pixels": 57773,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 17,
+       "MULTIVIEW_REJECTED": 20,
+       "NO_OBSERVATION": 689,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 38,
+       "TEMPORAL_REJECTED": 10
+      },
+      "unknown_pixels": 774,
+      "unknown_ratio": 0.0133972616966403
+     },
+     "full": {
+      "pixels": 518400,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 38,
+       "MULTIVIEW_REJECTED": 51,
+       "NO_OBSERVATION": 2852,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 185,
+       "TEMPORAL_REJECTED": 16
+      },
+      "unknown_pixels": 3142,
+      "unknown_ratio": 0.006060956790123456
+     }
+    },
+    "urls": {
+     "ai_inpaint_mask": "/renders/20260818_173136_163e5094_ai_inpaint_mask.jpg",
+     "ai_inpaint_mask_valid_crop": "/renders/20260818_173136_163e5094_ai_inpaint_mask_valid_crop.jpg",
+     "comparison": "/renders/20260818_173136_163e5094_comparison.jpg",
+     "depth_projection": "/renders/20260818_173136_163e5094_depth_projection.jpg",
+     "distorted_comparison": "/renders/20260818_173136_163e5094_distorted_comparison.jpg",
+     "distorted_comparison_valid_crop": "/renders/20260818_173136_163e5094_distorted_comparison_valid_crop.jpg",
+     "distorted_final_pixel_diff": "/renders/20260818_173136_163e5094_distorted_final_pixel_diff.jpg",
+     "distorted_final_pixel_diff_valid_crop": "/renders/20260818_173136_163e5094_distorted_final_pixel_diff_valid_crop.jpg",
+     "final_distorted_polished": "/renders/20260818_173136_163e5094_final_distorted_polished.jpg",
+     "final_distorted_pre_ai": "/renders/20260818_173136_163e5094_final_distorted_pre_ai.jpg",
+     "final_distorted_pre_ai_valid_crop": "/renders/20260818_173136_163e5094_final_distorted_pre_ai_valid_crop.jpg",
+     "final_distorted_rgb": "/renders/20260818_173136_163e5094_final_distorted_rgb.jpg",
+     "final_distorted_valid_crop": "/renders/20260818_173136_163e5094_final_distorted_valid_crop.jpg",
+     "final_hole_free_rgb": "/renders/20260818_173136_163e5094_visual_compensation.jpg",
+     "gs_fill": "/renders/20260818_173136_163e5094_gs_fill.jpg",
+     "gs_fill_depth": "/renders/20260818_173136_163e5094_gs_fill_depth.jpg",
+     "hybrid_source_map": "/renders/20260818_173136_163e5094_hybrid_source_map.jpg",
+     "lidar_projection": "/renders/20260818_173136_163e5094_lidar_projection.jpg",
+     "reconstruction": "/renders/20260818_173136_163e5094_reconstruction.jpg",
+     "reconstruction_depth": "/renders/20260818_173136_163e5094_reconstruction_depth.jpg",
+     "reconstruction_depth_surfel": "/renders/20260818_173136_163e5094_reconstruction_depth_surfel.jpg",
+     "reconstruction_distorted": "/renders/20260818_173136_163e5094_reconstruction_distorted.jpg",
+     "reconstruction_distorted_valid_crop": "/renders/20260818_173136_163e5094_reconstruction_distorted_valid_crop.jpg",
+     "reconstruction_surfel": "/renders/20260818_173136_163e5094_reconstruction_surfel.jpg",
+     "rotation_weight_map": "/renders/20260818_173136_163e5094_rotation_weight_map.jpg",
+     "se3_domain_map": "/renders/20260818_173136_163e5094_se3_domain_map.jpg",
+     "source": "/renders/20260818_173136_163e5094_source.jpg",
+     "source_distorted": "/renders/20260818_173136_163e5094_source_distorted.jpg",
+     "source_distorted_valid_crop": "/renders/20260818_173136_163e5094_source_distorted_valid_crop.jpg",
+     "translation_weight_map": "/renders/20260818_173136_163e5094_translation_weight_map.jpg",
+     "unknown_reason_map": "/renders/20260818_173136_163e5094_unknown_reason_map.jpg",
+     "visual_comparison": "/renders/20260818_173136_163e5094_visual_comparison.jpg",
+     "visual_compensation": "/renders/20260818_173136_163e5094_visual_compensation.jpg",
+     "visual_source_map": "/renders/20260818_173136_163e5094_visual_source_map.jpg"
+    }
+   },
+   {
+    "T_Ci_L_view": "withheld: derived from source calibration not redistributed",
+    "T_L_Ci_view": "withheld: derived from source calibration not redistributed",
+    "camera": "CAM_FRONT_NARROW",
+    "candidate_coverage": {
+     "any_accepted": 0.8825694444444444,
+     "any_raw": 0.8761921296296297,
+     "current_accepted": 0.8577932098765432,
+     "current_raw": 0.8445177469135803,
+     "manifold_accepted": 0.009571759259259259,
+     "manifold_raw": 0.1786111111111111,
+     "multiview_accepted": 0.008294753086419753,
+     "multiview_raw": 0.1666628086419753,
+     "rig_multiview_accepted": 0.0013483796296296297,
+     "rig_multiview_raw": 0.0409375,
+     "temporal_accepted": 0.0055613425925925926,
+     "temporal_raw": 0.12736304012345678
+    },
+    "coverage": 0.8983641975308642,
+    "elapsed_s": 17.009891271591187,
+    "final_visual_coverage": 1.0,
+    "final_visual_hole_free": true,
+    "multiview_only_coverage": 0.008294753086419753,
+    "record_id": "20260818_173153_6d71ea60",
+    "rig_multiview_guard": {
+     "accepted_components": 230,
+     "accepted_pixels": 232,
+     "camera": "CAM_FRONT_NARROW",
+     "candidate_components": 676,
+     "candidate_pixels": 699,
+     "depth_tolerance": "max(0.25m, 0.04 * depth)",
+     "enabled": true,
+     "link_radius_px": 2,
+     "minimum_boundary_pixels": 2,
+     "minimum_depth_agreement": 0.9,
+     "rejected_boundary_support_components": 4,
+     "rejected_depth_agreement_components": 375,
+     "rejected_no_boundary_components": 67
+    },
+    "rig_multiview_only_coverage": 0.0004475308641975309,
+    "se3_information_domain": {
+     "counts": {
+      "HARD_SE3": 4045,
+      "ROTATION_DOMINANT_FINITE": 147095,
+      "SO3_SKY": 42076,
+      "SOFT_SE3": 277689,
+      "VISUAL_ONLY_UNKNOWN": 47495
+     },
+     "domain_legend": {
+      "0": "VISUAL_ONLY_UNKNOWN",
+      "1": "HARD_SE3",
+      "2": "SOFT_SE3",
+      "3": "ROTATION_DOMINANT_FINITE",
+      "4": "SO3_SKY"
+     },
+     "enabled": true,
+     "exports_depth_pixels": 428829,
+     "fractions": {
+      "HARD_SE3": 0.007802854938271605,
+      "ROTATION_DOMINANT_FINITE": 0.2837480709876543,
+      "SO3_SKY": 0.08116512345679013,
+      "SOFT_SE3": 0.5356655092592593,
+      "VISUAL_ONLY_UNKNOWN": 0.09161844135802469
+     },
+     "generated_geometry_policy": "translation_weight=0; rotation_weight=0; exports_depth=false",
+     "pixel_uncertainty_median": 2.8230907917022705,
+     "rigid_renderable_pixels": 428829,
+     "rotation_weight_mean": 0.08404941856861115,
+     "se3_eligible_pixels": 428657,
+     "translation_weight_mean": 0.0685935840010643
+    },
+    "surfel_coverage": 0.8981057098765433,
+    "unknown_coverage": 0.10189429012345678,
+    "unknown_reason_counts": {
+     "CURRENT_REJECTED": 0,
+     "MANIFOLD_REJECTED": 691,
+     "MULTIVIEW_REJECTED": 68,
+     "NO_OBSERVATION": 51375,
+     "OTHER_UNKNOWN": 0,
+     "RASTER_SUPPORT_REJECTED": 402,
+     "TEMPORAL_REJECTED": 286
+    },
+    "unknown_reason_regions": {
+     "border_10pct": {
+      "pixels": 186624,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 64,
+       "MULTIVIEW_REJECTED": 7,
+       "NO_OBSERVATION": 6966,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 219,
+       "TEMPORAL_REJECTED": 32
+      },
+      "unknown_pixels": 7288,
+      "unknown_ratio": 0.039051783264746225
+     },
+     "far_neighborhood_gt_40m": {
+      "pixels": 190890,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 577,
+       "MULTIVIEW_REJECTED": 67,
+       "NO_OBSERVATION": 37692,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 205,
+       "TEMPORAL_REJECTED": 253
+      },
+      "unknown_pixels": 38794,
+      "unknown_ratio": 0.20322698936560324
+     },
+     "full": {
+      "pixels": 518400,
+      "reasons": {
+       "CURRENT_REJECTED": 0,
+       "MANIFOLD_REJECTED": 691,
+       "MULTIVIEW_REJECTED": 68,
+       "NO_OBSERVATION": 51375,
+       "OTHER_UNKNOWN": 0,
+       "RASTER_SUPPORT_REJECTED": 402,
+       "TEMPORAL_REJECTED": 286
+      },
+      "unknown_pixels": 52822,
+      "unknown_ratio": 0.10189429012345678
+     }
+    },
+    "urls": {
+     "ai_inpaint_mask": "/renders/20260818_173153_6d71ea60_ai_inpaint_mask.jpg",
+     "ai_inpaint_mask_valid_crop": "/renders/20260818_173153_6d71ea60_ai_inpaint_mask_valid_crop.jpg",
+     "comparison": "/renders/20260818_173153_6d71ea60_comparison.jpg",
+     "depth_projection": "/renders/20260818_173153_6d71ea60_depth_projection.jpg",
+     "distorted_comparison": "/renders/20260818_173153_6d71ea60_distorted_comparison.jpg",
+     "distorted_comparison_valid_crop": "/renders/20260818_173153_6d71ea60_distorted_comparison_valid_crop.jpg",
+     "distorted_final_pixel_diff": "/renders/20260818_173153_6d71ea60_distorted_final_pixel_diff.jpg",
+     "distorted_final_pixel_diff_valid_crop": "/renders/20260818_173153_6d71ea60_distorted_final_pixel_diff_valid_crop.jpg",
+     "final_distorted_polished": "/renders/20260818_173153_6d71ea60_final_distorted_polished.jpg",
+     "final_distorted_pre_ai": "/renders/20260818_173153_6d71ea60_final_distorted_pre_ai.jpg",
+     "final_distorted_pre_ai_valid_crop": "/renders/20260818_173153_6d71ea60_final_distorted_pre_ai_valid_crop.jpg",
+     "final_distorted_rgb": "/renders/20260818_173153_6d71ea60_final_distorted_rgb.jpg",
+     "final_distorted_valid_crop": "/renders/20260818_173153_6d71ea60_final_distorted_valid_crop.jpg",
+     "final_hole_free_rgb": "/renders/20260818_173153_6d71ea60_visual_compensation.jpg",
+     "gs_fill": "/renders/20260818_173153_6d71ea60_gs_fill.jpg",
+     "gs_fill_depth": "/renders/20260818_173153_6d71ea60_gs_fill_depth.jpg",
+     "hybrid_source_map": "/renders/20260818_173153_6d71ea60_hybrid_source_map.jpg",
+     "lidar_projection": "/renders/20260818_173153_6d71ea60_lidar_projection.jpg",
+     "reconstruction": "/renders/20260818_173153_6d71ea60_reconstruction.jpg",
+     "reconstruction_depth": "/renders/20260818_173153_6d71ea60_reconstruction_depth.jpg",
+     "reconstruction_depth_surfel": "/renders/20260818_173153_6d71ea60_reconstruction_depth_surfel.jpg",
+     "reconstruction_distorted": "/renders/20260818_173153_6d71ea60_reconstruction_distorted.jpg",
+     "reconstruction_distorted_valid_crop": "/renders/20260818_173153_6d71ea60_reconstruction_distorted_valid_crop.jpg",
+     "reconstruction_surfel": "/renders/20260818_173153_6d71ea60_reconstruction_surfel.jpg",
+     "rotation_weight_map": "/renders/20260818_173153_6d71ea60_rotation_weight_map.jpg",
+     "se3_domain_map": "/renders/20260818_173153_6d71ea60_se3_domain_map.jpg",
+     "source": "/renders/20260818_173153_6d71ea60_source.jpg",
+     "source_distorted": "/renders/20260818_173153_6d71ea60_source_distorted.jpg",
+     "source_distorted_valid_crop": "/renders/20260818_173153_6d71ea60_source_distorted_valid_crop.jpg",
+     "translation_weight_map": "/renders/20260818_173153_6d71ea60_translation_weight_map.jpg",
+     "unknown_reason_map": "/renders/20260818_173153_6d71ea60_unknown_reason_map.jpg",
+     "visual_comparison": "/renders/20260818_173153_6d71ea60_visual_comparison.jpg",
+     "visual_compensation": "/renders/20260818_173153_6d71ea60_visual_compensation.jpg",
+     "visual_source_map": "/renders/20260818_173153_6d71ea60_visual_source_map.jpg"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "CAM_BACK_LEFT": {
+  "Y_own_anyres": 0.2202520385470719,
+  "frame_loss": 0.7770496664195701,
+  "depth_loss": 0.002698295033358043
+ },
+ "CAM_FRONT_LEFT": {
+  "Y_own_anyres": 0.4941914395512169,
+  "frame_loss": 0.47484429524272276,
+  "depth_loss": 0.030964265206060337
+ },
+ "CAM_FRONT_RIGHT": {
+  "Y_own_anyres": 0.5185494409757514,
+  "frame_loss": 0.43545810948163205,
+  "depth_loss": 0.045992449542616526
+ },
+ "CAM_BACK_RIGHT": {
+  "Y_own_anyres": 0.21561103336192497,
+  "frame_loss": 0.7796036296329737,
+  "depth_loss": 0.00478533700510135
+ },
+ "CAM_BACK": {
+  "Y_own_anyres": 0.41288575693407853,
+  "frame_loss": 0.4071232686499809,
+  "depth_loss": 0.17999097441594056
+ },
+ "CAM_FRONT_WIDE": {
+  "Y_own_anyres": 0.6844240670996853,
+  "frame_loss": 0.27187380601495553,
+  "depth_loss": 0.043702126885359245
+ },
+ "CAM_FRONT_NARROW": {
+  "Y_own_anyres": 0.43453107925692613,
+  "frame_loss": 0.0,
+  "depth_loss": 0.5654689207430739
+ }
+}

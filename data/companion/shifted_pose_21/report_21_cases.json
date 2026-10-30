@@ -1,0 +1,197 @@
+{
+ "mixed_5_10cm": {
+  "CAM_BACK": {
+   "original_2px_coverage": 0.9970298032407408,
+   "gate_filled_fraction_of_hole": 0.6824971586296477,
+   "generated_fraction": 0.0009430459104938271,
+   "vehicle_risk_fraction_of_hole_low": 0.012139605462822459,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_BACK_LEFT": {
+   "original_2px_coverage": 0.9825607638888889,
+   "gate_filled_fraction_of_hole": 0.2742450638792102,
+   "generated_fraction": 0.012656611689814815,
+   "vehicle_risk_fraction_of_hole_low": 0.0,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_BACK_RIGHT": {
+   "original_2px_coverage": 0.9922026909722222,
+   "gate_filled_fraction_of_hole": 0.5661935244456814,
+   "generated_fraction": 0.003382523148148148,
+   "vehicle_risk_fraction_of_hole_low": 0.033856722276741906,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_LEFT": {
+   "original_2px_coverage": 0.9934969376929013,
+   "gate_filled_fraction_of_hole": 0.40134225699401177,
+   "generated_fraction": 0.003893108603395062,
+   "vehicle_risk_fraction_of_hole_low": 0.004676539360872954,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_NARROW": {
+   "original_2px_coverage": 0.9911103877314815,
+   "gate_filled_fraction_of_hole": 0.5423413893183606,
+   "generated_fraction": 0.004068407600308642,
+   "vehicle_risk_fraction_of_hole_low": 0.2800355977454761,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_RIGHT": {
+   "original_2px_coverage": 0.9973770254629629,
+   "gate_filled_fraction_of_hole": 0.8505239933811363,
+   "generated_fraction": 0.00039207175925925927,
+   "vehicle_risk_fraction_of_hole_low": 0.03171641791044776,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_WIDE": {
+   "original_2px_coverage": 0.9986197916666667,
+   "gate_filled_fraction_of_hole": 0.523235499650594,
+   "generated_fraction": 0.0006580343364197531,
+   "vehicle_risk_fraction_of_hole_low": 0.0,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  }
+ },
+ "mixed_10_20cm": {
+  "CAM_BACK": {
+   "original_2px_coverage": 0.9946806278935185,
+   "gate_filled_fraction_of_hole": 0.6169397792434441,
+   "generated_fraction": 0.0020376398533950616,
+   "vehicle_risk_fraction_of_hole_low": 0.05057373565660858,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_BACK_LEFT": {
+   "original_2px_coverage": 0.9893464265046297,
+   "gate_filled_fraction_of_hole": 0.41471170712386124,
+   "generated_fraction": 0.006235411844135803,
+   "vehicle_risk_fraction_of_hole_low": 0.0,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_BACK_RIGHT": {
+   "original_2px_coverage": 0.9818524546682099,
+   "gate_filled_fraction_of_hole": 0.3820080652126253,
+   "generated_fraction": 0.011215036651234567,
+   "vehicle_risk_fraction_of_hole_low": 0.03966901922608907,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_LEFT": {
+   "original_2px_coverage": 0.978495490933642,
+   "gate_filled_fraction_of_hole": 0.3769363166953528,
+   "generated_fraction": 0.01339867862654321,
+   "vehicle_risk_fraction_of_hole_low": 0.0062827225130890054,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_NARROW": {
+   "original_2px_coverage": 0.981039737654321,
+   "gate_filled_fraction_of_hole": 0.42735145996540846,
+   "generated_fraction": 0.010857566550925925,
+   "vehicle_risk_fraction_of_hole_low": 0.219927797833935,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_RIGHT": {
+   "original_2px_coverage": 0.983804615162037,
+   "gate_filled_fraction_of_hole": 0.5695036886496788,
+   "generated_fraction": 0.006972053433641975,
+   "vehicle_risk_fraction_of_hole_low": 0.02564102564102564,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_WIDE": {
+   "original_2px_coverage": 0.9922082368827161,
+   "gate_filled_fraction_of_hole": 0.11702358111035464,
+   "generated_fraction": 0.006879943094135803,
+   "vehicle_risk_fraction_of_hole_low": 0.0005125576627370579,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  }
+ },
+ "mixed_20_50cm": {
+  "CAM_BACK": {
+   "original_2px_coverage": 0.9897417534722223,
+   "gate_filled_fraction_of_hole": 0.46152128434760126,
+   "generated_fraction": 0.005523847415123457,
+   "vehicle_risk_fraction_of_hole_low": 0.019176901529842708,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_BACK_LEFT": {
+   "original_2px_coverage": 0.9219294945987654,
+   "gate_filled_fraction_of_hole": 0.27415264968774516,
+   "generated_fraction": 0.05666726948302469,
+   "vehicle_risk_fraction_of_hole_low": 0.0032114183764495987,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_BACK_RIGHT": {
+   "original_2px_coverage": 0.9584496768904321,
+   "gate_filled_fraction_of_hole": 0.39224106663571606,
+   "generated_fraction": 0.025252580054012347,
+   "vehicle_risk_fraction_of_hole_low": 0.0210224558050645,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_LEFT": {
+   "original_2px_coverage": 0.9630919656635802,
+   "gate_filled_fraction_of_hole": 0.27304086499199687,
+   "generated_fraction": 0.026830632716049383,
+   "vehicle_risk_fraction_of_hole_low": 0.00392156862745098,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_NARROW": {
+   "original_2px_coverage": 0.966675708912037,
+   "gate_filled_fraction_of_hole": 0.3859734809428194,
+   "generated_fraction": 0.020461998456790125,
+   "vehicle_risk_fraction_of_hole_low": 0.22679170609997418,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_RIGHT": {
+   "original_2px_coverage": 0.9860867573302469,
+   "gate_filled_fraction_of_hole": 0.7547616159165352,
+   "generated_fraction": 0.003412061149691358,
+   "vehicle_risk_fraction_of_hole_low": 0.058364312267657995,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  },
+  "CAM_FRONT_WIDE": {
+   "original_2px_coverage": 0.9896703800154321,
+   "gate_filled_fraction_of_hole": 0.14233525525805923,
+   "generated_fraction": 0.00885935088734568,
+   "vehicle_risk_fraction_of_hole_low": 0.0006540222367560497,
+   "locked_pixels_modified": 0,
+   "route": "a",
+   "contract": "validated A-only completion; 2px observed pixels immutable; DA3/UniWorld gate-filled pixels locked"
+  }
+ }
+}

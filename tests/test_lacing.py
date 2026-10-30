@@ -88,3 +88,10 @@ def test_gaps_sum_to_360():
     rig = load()
     g = L.gaps(rig.yaw)
     assert sum(x["gap"] for x in g) == pytest.approx(360.0, abs=1e-9)
+
+
+def test_bounded_relacing_improves_worst_camera():
+    from rigreuse.relace import relace
+    r = relace(10, starts=60)
+    assert r["min"] > r["min_as_built"] + 0.10
+    assert abs(r["move"]).max() <= 10 + 1e-9
