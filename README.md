@@ -5,9 +5,9 @@ multi-camera corpus can still evidence after a vehicle's sensor rig is
 re-specified — and the geometry that sets that limit before any data is
 collected.
 
-This repository accompanies the manuscript *Reuse Yield and the Lacing
-Constraint: How Surround-Rig Geometry Bounds Camera-Corpus Reuse When L4
-Logistics Vehicles Are Re-Specified* (submitted to **World Electric Vehicle Journal**).
+This repository accompanies the manuscript *A Geometric Bound on Camera-Corpus
+Reuse for Re-Specified L4 Logistics Vehicle Camera Rigs* (submitted to
+**World Electric Vehicle Journal**).
 
 ---
 
@@ -38,7 +38,7 @@ two CSVs in `data/`.
 | Cross-camera share, per camera | 23.5 % – 100 % (mean 58.9 %) |
 | Azimuth observed by exactly one camera | 229.6° of 360° |
 | Azimuthal field held vs. ring size | 503.4° for a 360° ring (factor 1.40) |
-| Effective independent views | 4.6 of 7 cameras |
+| Camera-equivalents of independent coverage | 3.2 of 7 cameras |
 | Same-name premium (mean) | 75.4 percentage points |
 | Cameras with zero cross-camera yield | 3 of 7 |
 | Cameras able to serve the telephoto | 1 of 7 (itself) |
