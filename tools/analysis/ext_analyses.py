@@ -2,7 +2,7 @@
 ext_analyses.py -- analyses that tie the reference evaluation's own artefacts to
 the reuse framework.  Writes ext_results.json.
 
-Sources (all produced by the companion pipeline, none re-rendered here):
+Sources (all produced by the reprojection pipeline, none re-rendered here):
   A  current_rig_report.json   frame 40, rig R2, per-camera candidate coverage
                                 by source class, unknown-reason counts, SE(3)
                                 information-domain fractions, rig-multiview guard

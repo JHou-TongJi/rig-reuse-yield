@@ -1,7 +1,7 @@
-"""The companion artefacts must reproduce the numbers the manuscript quotes."""
+"""The audit artefacts must reproduce the numbers the manuscript quotes."""
 import pytest
 
-from rigreuse import companion as C
+from rigreuse import audit as C
 
 
 def test_reference_paper_aggregates():

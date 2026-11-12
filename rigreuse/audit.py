@@ -1,6 +1,6 @@
-"""Validation against the companion reprojection audit (manuscript Section 5).
+"""Validation against a reprojection audit (manuscript Section 5).
 
-Reads only the derived, already-released artefacts in data/companion/:
+Reads only the derived, already-released artefacts in data/audit/:
 
   rig_frame40/current_rig_report.json   per-source candidate coverage, unknown
                                         reasons, SE(3) domains, rig-MV guard (R2)
@@ -22,7 +22,7 @@ from . import lacing as L
 from .config import CAM_ORDER, DATA
 from .rig import load
 
-C = DATA / "companion"
+C = DATA / "audit"
 BAND_MID = {"mixed_5_10cm": 0.075, "mixed_10_20cm": 0.15, "mixed_20_50cm": 0.35}
 WIDE_RASTER = ("CAM_FRONT_WIDE", "CAM_FRONT_NARROW")   # 3840 px native
 

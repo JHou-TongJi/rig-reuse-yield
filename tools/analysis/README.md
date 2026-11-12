@@ -6,12 +6,12 @@ not redistributed. Set
 
     RIGREUSE_PAPER   directory laid out like the data provider's package
     RIGREUSE_WORK    scratch directory for intermediate JSON and figures
-    RIGREUSE_SAMPLES the companion release's data/samples directory
+    RIGREUSE_SAMPLES the audit release's data/samples directory
 
 and run, in order:
 
     python geom.py            # (library)
-    python ext_analyses.py    # Section 5 validation against companion artefacts
+    python ext_analyses.py    # Section 5 validation against the audit records
     python respec.py          # Section 6.1-6.3 yaw / lens / height sweeps
     python robust.py          # sensitivity, bootstrap, Monte Carlo, cliff
     python collect_numbers.py # numbers.json, the single source of manuscript values

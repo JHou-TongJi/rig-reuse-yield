@@ -21,8 +21,12 @@ jobs:
         run: python -m pytest tests -q
       - name: reproduce the lacing analysis
         run: python -m rigreuse
-      - name: companion validation
-        run: python -m rigreuse.companion
+      - name: audit validation
+        run: python -m rigreuse.audit
+      - name: validate citation metadata
+        run: |
+          pip install cffconvert
+          cffconvert --validate
       - name: rebuild the manuscript numbers
         run: python tools/paper_results.py
       - name: check the shipped results are current
