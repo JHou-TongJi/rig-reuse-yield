@@ -105,7 +105,7 @@ measured per-camera values to 4 × 10⁻⁵ and is exact for any rig.
 `rigreuse.yield_` computes reuse yield against a LiDAR sweep. It reproduces the
 **level** of measured coverage (MAE 2.15 points on rig R2) but **not the
 ranking** across cameras (Spearman 0.14). The manuscript reports this failure in
-Section 4.5 and rests no conclusion on the ranking. Use the scene-dependent term
+Section 5.6 and rests no conclusion on the ranking. Use the scene-dependent term
 on a whole rig, never to choose between cameras.
 
 ## Data
@@ -140,7 +140,7 @@ docs/           METHOD, REPRODUCING, DATA, DEPLOYMENT, RELEASE
 ```
 
 Release files: `CITATION.cff`, `CONTRIBUTING.md`, `Dockerfile`,
-`environment.yml`, `Makefile` (`make check` runs everything CI runs) and
+`environment.yml`, `Makefile`, `docs/PUSHING.md` (push, tag and DOI steps) (`make check` runs everything CI runs) and
 `.github/workflows/ci.yml`.
 
 ## Related work
