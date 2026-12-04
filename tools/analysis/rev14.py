@@ -2,11 +2,19 @@
 pitch sweep, single-camera coverage by range, and the effect of re-lacing on the
 scene-dependent yield."""
 import json, sys
+from pathlib import Path
 import numpy as np
-sys.path.insert(0, "/sessions/upbeat-pensive-hypatia/mnt/outputs/rigopt")
+RESULTS = Path(__file__).resolve().parents[2] / "results"
 import budget
 from geom import CAM_ORDER, load_cloud, load_rig_transforms, load_source_rig, project
-from respec import moved, lens
+def moved(T, d_yaw):
+    a = np.radians(d_yaw)
+    rot = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+    centre = -T[:3,:3].T @ T[:3,3]
+    pose = T.copy()
+    pose[:3,:3] = T[:3,:3] @ rot.T
+    pose[:3,3] = -pose[:3,:3] @ centre
+    return pose
 
 P = load_cloud(); cams = load_source_rig(); rigs = load_rig_transforms()
 TL = [rigs[n][0] for n in CAM_ORDER]; TR = [rigs[n][1] for n in CAM_ORDER]
@@ -22,7 +30,7 @@ OUT["served_by_alpha"] = served
 gaps = {}
 for j in range(7):
     others = sorted(((abs(t - th[j]), i) for i, t in enumerate(th) if i != j))
-    gaps[CAM_ORDER[j]] = dict(nearest_deg=others[0][0], nearest=others[0][1],
+    gaps[CAM_ORDER[j]] = dict(nearest_rad_per_px=others[0][0], nearest=others[0][1],
                               rank=[i for d, i in others][:6])
 OUT["theta_gaps"] = {k: {kk: (CAM_ORDER[vv] if kk == "nearest" else vv) for kk, vv in v.items()}
                      for k, v in gaps.items()}
@@ -31,11 +39,9 @@ OUT["theta_gaps"] = {k: {kk: (CAM_ORDER[vv] if kk == "nearest" else vv) for kk, 
 mu, finest = budget.corpus_map(P, cams, TL)
 def pitch_T(T, deg):
     a = np.radians(deg)
-    R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
-    Rcw, t = T[:3, :3], T[:3, 3]
-    C = -Rcw.T @ t
-    Rwc = Rcw.T @ R.T
-    T2 = np.eye(4); T2[:3, :3] = Rwc.T; T2[:3, 3] = -Rwc.T @ C
+    R = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+    T2 = T.copy()
+    T2[:3,:] = R.T @ T[:3,:]
     return T2
 pitch = {}
 for a in (1.0, 1.25):
@@ -79,7 +85,7 @@ for j in range(7):
 OUT["by_range_target"] = {CAM_ORDER[j]: rows2[j] for j in range(7)}
 
 # ---- 4. re-lacing the corpus: effect on the scene-dependent yield
-relace = json.load(open("/sessions/upbeat-pensive-hypatia/mnt/outputs/rigopt/numbers.json"))["relace_b"]
+relace = json.load(open(RESULTS / "numbers.json"))["relace_b"]
 res = {}
 for b, d in relace.items():
     az = np.array(d["az"])              # absolute azimuths (deg) of the seven cameras
@@ -97,5 +103,5 @@ base = [budget.serve(P, cams, TL, cams[j], TR[j], mu, finest)["Y"] for j in rang
 res["as-built"] = dict(mean=float(np.mean(base)), per=[float(y) for y in base])
 OUT["relace_yield"] = res
 
-json.dump(OUT, open("/sessions/upbeat-pensive-hypatia/mnt/outputs/rigopt/rev14.json", "w"), indent=1)
+json.dump(OUT, open(RESULTS / "rev14.json", "w"), indent=1)
 print("ok")

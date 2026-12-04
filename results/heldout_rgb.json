@@ -1,0 +1,212 @@
+[
+  {
+    "camera": "CAM_BACK_LEFT",
+    "alpha": null,
+    "pixels": 518400,
+    "anchors": 39954,
+    "supported": 11847,
+    "abs_error_sum": 1221784,
+    "channels": 35541,
+    "rgb_mae": 34.37674798120481
+  },
+  {
+    "camera": "CAM_BACK_LEFT",
+    "alpha": 1.0,
+    "pixels": 518400,
+    "anchors": 39954,
+    "supported": 11847,
+    "abs_error_sum": 1221784,
+    "channels": 35541,
+    "rgb_mae": 34.37674798120481
+  },
+  {
+    "camera": "CAM_BACK_LEFT",
+    "alpha": 1.25,
+    "pixels": 518400,
+    "anchors": 39954,
+    "supported": 11847,
+    "abs_error_sum": 1221784,
+    "channels": 35541,
+    "rgb_mae": 34.37674798120481
+  },
+  {
+    "camera": "CAM_FRONT_LEFT",
+    "alpha": null,
+    "pixels": 518400,
+    "anchors": 49964,
+    "supported": 27645,
+    "abs_error_sum": 1318858,
+    "channels": 82935,
+    "rgb_mae": 15.902309037197805
+  },
+  {
+    "camera": "CAM_FRONT_LEFT",
+    "alpha": 1.0,
+    "pixels": 518400,
+    "anchors": 49964,
+    "supported": 27266,
+    "abs_error_sum": 1290208,
+    "channels": 81798,
+    "rgb_mae": 15.773099586786962
+  },
+  {
+    "camera": "CAM_FRONT_LEFT",
+    "alpha": 1.25,
+    "pixels": 518400,
+    "anchors": 49964,
+    "supported": 27645,
+    "abs_error_sum": 1318858,
+    "channels": 82935,
+    "rgb_mae": 15.902309037197805
+  },
+  {
+    "camera": "CAM_FRONT_RIGHT",
+    "alpha": null,
+    "pixels": 518400,
+    "anchors": 46022,
+    "supported": 26565,
+    "abs_error_sum": 2915833,
+    "channels": 79695,
+    "rgb_mae": 36.58740197001067
+  },
+  {
+    "camera": "CAM_FRONT_RIGHT",
+    "alpha": 1.0,
+    "pixels": 518400,
+    "anchors": 46022,
+    "supported": 26160,
+    "abs_error_sum": 2888465,
+    "channels": 78480,
+    "rgb_mae": 36.805109582059124
+  },
+  {
+    "camera": "CAM_FRONT_RIGHT",
+    "alpha": 1.25,
+    "pixels": 518400,
+    "anchors": 46022,
+    "supported": 26565,
+    "abs_error_sum": 2915833,
+    "channels": 79695,
+    "rgb_mae": 36.58740197001067
+  },
+  {
+    "camera": "CAM_BACK_RIGHT",
+    "alpha": null,
+    "pixels": 518400,
+    "anchors": 37493,
+    "supported": 10038,
+    "abs_error_sum": 1408267,
+    "channels": 30114,
+    "rgb_mae": 46.76452812645281
+  },
+  {
+    "camera": "CAM_BACK_RIGHT",
+    "alpha": 1.0,
+    "pixels": 518400,
+    "anchors": 37493,
+    "supported": 10038,
+    "abs_error_sum": 1408267,
+    "channels": 30114,
+    "rgb_mae": 46.76452812645281
+  },
+  {
+    "camera": "CAM_BACK_RIGHT",
+    "alpha": 1.25,
+    "pixels": 518400,
+    "anchors": 37493,
+    "supported": 10038,
+    "abs_error_sum": 1408267,
+    "channels": 30114,
+    "rgb_mae": 46.76452812645281
+  },
+  {
+    "camera": "CAM_BACK",
+    "alpha": null,
+    "pixels": 518400,
+    "anchors": 38039,
+    "supported": 21101,
+    "abs_error_sum": 2574033,
+    "channels": 63303,
+    "rgb_mae": 40.662101322212216
+  },
+  {
+    "camera": "CAM_BACK",
+    "alpha": 1.0,
+    "pixels": 518400,
+    "anchors": 38039,
+    "supported": 0,
+    "abs_error_sum": 0,
+    "channels": 0,
+    "rgb_mae": null
+  },
+  {
+    "camera": "CAM_BACK",
+    "alpha": 1.25,
+    "pixels": 518400,
+    "anchors": 38039,
+    "supported": 0,
+    "abs_error_sum": 0,
+    "channels": 0,
+    "rgb_mae": null
+  },
+  {
+    "camera": "CAM_FRONT_WIDE",
+    "alpha": null,
+    "pixels": 518400,
+    "anchors": 80271,
+    "supported": 63545,
+    "abs_error_sum": 4483905,
+    "channels": 190635,
+    "rgb_mae": 23.52089070737273
+  },
+  {
+    "camera": "CAM_FRONT_WIDE",
+    "alpha": 1.0,
+    "pixels": 518400,
+    "anchors": 80271,
+    "supported": 15417,
+    "abs_error_sum": 786175,
+    "channels": 46251,
+    "rgb_mae": 16.998010853819377
+  },
+  {
+    "camera": "CAM_FRONT_WIDE",
+    "alpha": 1.25,
+    "pixels": 518400,
+    "anchors": 80271,
+    "supported": 15417,
+    "abs_error_sum": 786175,
+    "channels": 46251,
+    "rgb_mae": 16.998010853819377
+  },
+  {
+    "camera": "CAM_FRONT_NARROW",
+    "alpha": null,
+    "pixels": 518400,
+    "anchors": 18122,
+    "supported": 16078,
+    "abs_error_sum": 845435,
+    "channels": 48234,
+    "rgb_mae": 17.527781233155036
+  },
+  {
+    "camera": "CAM_FRONT_NARROW",
+    "alpha": 1.0,
+    "pixels": 518400,
+    "anchors": 18122,
+    "supported": 0,
+    "abs_error_sum": 0,
+    "channels": 0,
+    "rgb_mae": null
+  },
+  {
+    "camera": "CAM_FRONT_NARROW",
+    "alpha": 1.25,
+    "pixels": 518400,
+    "anchors": 18122,
+    "supported": 0,
+    "abs_error_sum": 0,
+    "channels": 0,
+    "rgb_mae": null
+  }
+]

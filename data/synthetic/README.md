@@ -1,0 +1,1 @@
+Three synthetic 48 × 32 RGB cameras observe 960 distinct samples on a textured plane at z = 4 m. Each camera has focal length 32 px and zero distortion. A two-pixel translation separates adjacent projections. With any target withheld all 960 anchors should transfer with zero RGB error. All geometry and imagery in this directory were generated analytically.

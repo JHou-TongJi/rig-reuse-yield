@@ -8,9 +8,7 @@
 | `coverage.csv` | measured geometry coverage of each camera under target rigs R1 and R2 | derived measurements |
 | `audit/*` | per-source candidate coverage, unknown-reason counts, SE(3) domains, 21 shifted-pose cases, a 20-frame and an 80-frame coverage series, and the hole-free audit | derived records of a reprojection audit run on the same sequence |
 
-Every file is a **derived quantity**. None of them contains an image, a point
-cloud, a camera intrinsic matrix in its raw form, or a manufacturer calibration
-file.
+The measured tables and audit records contain derived quantities. The separate `data/synthetic/` directory contains explicitly generated camera matrices, a planar point cloud and three artificial RGB images for the held-out test.
 
 ## What is not redistributed
 

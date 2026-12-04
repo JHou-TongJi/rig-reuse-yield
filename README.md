@@ -1,185 +1,22 @@
-# Reuse yield and the lacing constraint
+# Camera-corpus reuse after rig redesign
 
-Exact, calibration-only analysis of how much of a camera's view a recorded
-multi-camera corpus can still evidence after a vehicle's sensor rig is
-re-specified — and the geometry that sets that limit before any data is
-collected.
+Reference code and derived records for *Camera-Corpus Reuse after Rig Redesign on an Unmanned Logistics Vehicle: Exact Azimuthal Overlap and a Single-Sequence Reprojection Study*. The calibration-only analysis measures common azimuthal directions. Scene yield counts eligible LiDAR returns. The frame-40 holdout measures RGB transferred from other cameras to a withheld image.
 
-This repository accompanies the manuscript *A Geometric Bound on Camera-Corpus
-Reuse for Re-Specified Camera Rigs of Unmanned Logistics Delivery Vehicles* (submitted to
-**World Electric Vehicle Journal**).
+## Reproduce the revision
 
----
+From the repository root, use Python 3.10 or newer and run:
 
-## The problem
-
-A low-speed unmanned logistics delivery vehicle is re-specified: cameras move, lenses change,
-rasters change. The camera corpus collected on the previous platform no longer
-matches. Reprojecting it is the usual response, but reprojection can only
-deliver what the corpus geometrically contains — and that ceiling is set by the
-rig, not by the algorithm or the scene.
-
-Two questions decide it, and both are answerable from the calibration file
-alone, before any driving:
-
-1. Is every azimuth the new platform needs covered by **more than one** source
-   camera? (`rigreuse.lacing`)
-2. Does the corpus hold a lens at least as **sharp** as the sharpest the new
-   platform installs? (`rigreuse.lacing.served_by`)
-
-## Results
-
-### Major-revision analyses (reviewer round 1)
-
-Four new result files reproduce every table added in the revision:
-
-    python tools/analysis/reproduce_revision.py
-
-- `results/loco.json` — leave-one-camera-out yield (Table 15): rig mean 23.9%
-  at alpha=1.0 (24.2% at 1.25) versus 96.9% with the same-name source; the
-  front-narrow telephoto and the back camera fall to 0.0%.
-- `results/rev14.json` — alpha sensitivity of the served-by count (the cliff
-  disappears at alpha >= 1.05), the pitch sweep (rig mean 96.9% -> 85.9% at
-  +-10 deg), the by-range single-source breakdown, and the re-lacing
-  scene-dependent yield cost (96.92% -> 96.30% at +-10 deg).
-- `results/certificate.json` — the feasibility certificate at alpha_eval =
-  1.25: 2 servable, 4 marginal, 1 orphaned (front-narrow, height margin
-  0.099 m < 0.2 m).
-
- on the reference rig
-
-A seven-camera rig on a low-speed logistics platform, from per-frame
-calibration. All values below are reproduced by `python -m rigreuse` from the
-two CSVs in `data/`.
-
-| Quantity | Value |
-|---|---|
-| Cross-camera share, per camera | 23.5 % – 100 % (mean 58.9 %) |
-| Azimuth observed by exactly one camera | 229.6° of 360° |
-| Azimuthal field held vs. ring size | 503.4° for a 360° ring (factor 1.40) |
-| Camera-equivalents of independent coverage | 3.2 of 7 cameras |
-| Same-name premium (mean) | 75.4 percentage points |
-| Cameras with zero cross-camera yield | 3 of 7 |
-| Cameras able to serve the telephoto | 1 of 7 (itself) |
-
-Three findings:
-
-- **The ring is unevenly laced.** Consecutive cameras are separated by 81.8° and
-  80.6° against a uniform baseline of 51.4°, so two azimuth bands carry no
-  cross-camera support at any range. Meanwhile two cameras are 0.3° apart with
-  one frustum entirely inside the other and are fully duplicated.
-- **The same-name premium dominates reported coverage.** On a re-posed copy of
-  the same rig, 75.4 points of the reported coverage exist only because the
-  camera being reconstructed was itself in the input. That is what a platform
-  change removes.
-- **A focal-length rule orphans the telephoto.** A target camera can be served
-  only by corpus cameras at least as fine. The rig's f = 7340 px camera is
-  served by itself alone, and no baseline, model or completion method can
-  change that.
-
-## Validation against a reprojection audit
-
-`data/audit/` holds the derived, already-public artefacts of a reprojection
-audit run on the same logged sequence (poses and calibration withheld).
-`python -m rigreuse.audit` reproduces the validation numbers of Section 5:
-
-| Check | Value |
-|---|---|
-| Shifted-pose cases (3 bands × 7 cameras), mean observed coverage | 98.24 % |
-| Cross-camera (multiview-only) share of each delivered frame | 0.79 – 1.49 % |
-| Kernel share vs rigid-rig candidates, four surround cameras | r = 0.992 |
-| Hole fraction vs induced parallax, per-camera log-log slope | 1.03 (0.80 – 1.27) |
-| Back-left coverage over frames 24–43 | 94.42 % ± 0.44 |
-| Telephoto, worst camera over 80 key frames | 93.85 % mean, worst in 100 % of frames |
-
-## Re-specification
-
-`python -m rigreuse.relace` re-places the five surround cameras within ±10°, ±20°
-and ±30° of their mounts to maximise the worst cross-camera share:
-23.5 % → 36.3 % / 48.3 % / 52.3 %, no hardware change.
-
-## Reproduce
-
-```bash
-git clone https://github.com/JHou-TongJi/rig-reuse-yield
-cd rig-reuse-yield
-pip install -r requirements.txt
-python -m rigreuse          # lacing analysis -> results/
-python -m pytest tests -q   # 20 tests: kernel identities, audit data, re-lacing
+```sh
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m rigreuse
+python tools/revision_checks.py
+python tools/heldout_rgb.py
+python tools/analysis/reproduce_revision.py
 ```
 
-No scene, no point cloud and no rendering are required for any number in the
-table above. `make check` runs the tests, both entry points and the number
-rebuild in one step; `docs/DEPLOYMENT.md` covers installation in more detail,
-and `docs/RELEASE.md` is the tag-and-publish checklist.
+The synthetic example includes images, pinhole calibration and a textured plane. The held-out camera supplies ground truth only after six-source selection in the real experiment. The example uses two available sources per target. The archived real results include all seven folds under three optical settings, with both pixel denominators and unrounded error sums.
 
-## What is exact and what is not
+At the strict setting, the seven-fold mean is 26.7% of occupied target pixels and 2.50% of the full 960 × 540 raster. At frame 40, the archived dense audit retained each target’s own stream. Its high coverage and the sparse holdout have different denominators and source pools.
 
-This is the most important thing to know about the package.
-
-`rigreuse.lacing` computes cross-camera redundancy as an interval union on
-(azimuth, field of view). It is an **identity**, not a fit: it reproduces the
-measured per-camera values to 4 × 10⁻⁵ and is exact for any rig.
-
-`rigreuse.yield_` computes reuse yield against a LiDAR sweep. It reproduces the
-**level** of measured coverage (MAE 2.15 points on rig R2) but **not the
-ranking** across cameras (Spearman 0.14). The manuscript reports this failure in
-Section 5.6 and rests no conclusion on the ranking. Use the scene-dependent term
-on a whole rig, never to choose between cameras.
-
-## Data
-
-`data/rig_source.csv` and `data/coverage.csv` are derived quantities: per-camera
-focal length, raster, field of view, azimuth and elevation, plus measured
-geometry coverage under two target rig configurations.
-
-The underlying road-collection imagery, LiDAR point clouds and manufacturer
-calibration files are **not redistributed**; they are used under a challenge
-data-use agreement. `docs/REPRODUCING.md` explains how to point the package at
-a local copy to regenerate the yield analysis.
-
-## Layout
-
-```
-rigreuse/
-  lacing.py     exact cross-camera redundancy and the focal-length rule
-  relace.py     bounded re-lacing optimiser (Section 6.4)
-  audit.py      validation against the audit artefacts (Section 5)
-  reuse.py      reuse-yield decomposition helpers
-  yield_.py     sweep-based yield (needs local data)
-  rig.py        rig and coverage readers
-  analyse.py    the two analyses and their output records
-  design_map.py the reach-redundancy-resolution trade-off
-data/           derived rig table, measured coverage, data/audit/ artefacts
-figs/           manuscript figures, regenerated by tools/make_figs.py
-results/        lacing.csv, lacing_report.json, the manuscript's numbers
-tests/          kernel identities, audit reproduction, re-lacing
-tools/analysis/ full sweep-based analysis scripts (need private inputs)
-docs/           METHOD, REPRODUCING, DATA, DEPLOYMENT, RELEASE
-```
-
-Release files: `CITATION.cff`, `CONTRIBUTING.md`, `Dockerfile`,
-`environment.yml`, `Makefile`, `docs/PUSHING.md` (push, tag and DOI steps) (`make check` runs everything CI runs) and
-`.github/workflows/ci.yml`.
-
-## Related work
-
-The reprojection pipeline and provenance audit that this analysis bounds:
-<https://github.com/JHou-TongJi/cross-rig-provenance-nvs>
-
-## Citation
-
-```bibtex
-@article{hou2026reuseyield,
-  title   = {A Geometric Bound on Camera-Corpus Reuse for Re-Specified Camera
-             Rigs of Unmanned Logistics Delivery Vehicles},
-  author  = {Hou, Jue and Huang, He and Zhou, Yufei},
-  journal = {World Electric Vehicle Journal},
-  year    = {2026},
-  note    = {Manuscript submitted for review}
-}
-```
-
-## License
-
-Apache-2.0. See `LICENSE`.
+See [the R1 reproduction guide](docs/R1.md) for the experiment definitions, figure and table inventory, private input requirements and code provenance. [The companion reprojection pipeline](https://github.com/JHou-TongJi/cross-rig-provenance-nvs) describes the original audit. The operator retains the underlying road imagery, LiDAR and complete calibration. Software is distributed under the repository’s Apache-2.0 license.
