@@ -27,7 +27,26 @@ alone, before any driving:
 2. Does the corpus hold a lens at least as **sharp** as the sharpest the new
    platform installs? (`rigreuse.lacing.served_by`)
 
-## Results on the reference rig
+## Results
+
+### Major-revision analyses (reviewer round 1)
+
+Four new result files reproduce every table added in the revision:
+
+    python tools/analysis/reproduce_revision.py
+
+- `results/loco.json` — leave-one-camera-out yield (Table 15): rig mean 23.9%
+  at alpha=1.0 (24.2% at 1.25) versus 96.9% with the same-name source; the
+  front-narrow telephoto and the back camera fall to 0.0%.
+- `results/rev14.json` — alpha sensitivity of the served-by count (the cliff
+  disappears at alpha >= 1.05), the pitch sweep (rig mean 96.9% -> 85.9% at
+  +-10 deg), the by-range single-source breakdown, and the re-lacing
+  scene-dependent yield cost (96.92% -> 96.30% at +-10 deg).
+- `results/certificate.json` — the feasibility certificate at alpha_eval =
+  1.25: 2 servable, 4 marginal, 1 orphaned (front-narrow, height margin
+  0.099 m < 0.2 m).
+
+ on the reference rig
 
 A seven-camera rig on a low-speed logistics platform, from per-frame
 calibration. All values below are reproduced by `python -m rigreuse` from the

@@ -14,9 +14,44 @@ and run, in order:
     python ext_analyses.py    # Section 5 validation against the audit records
     python respec.py          # Section 6.1-6.3 yaw / lens / height sweeps
     python robust.py          # sensitivity, bootstrap, Monte Carlo, cliff
+    python rev14.py           # Section 5.9-5.11: pitch, alpha, by-range, re-lacing,
+                              #   LOCO (results/rev14.json, results/loco.json)
     python collect_numbers.py # numbers.json, the single source of manuscript values
     python make_figs2.py      # figures
 
 Without the private inputs, use the released outputs in `results/` and the
 calibration-only package `rigreuse`, which reproduces Sections 4.1-4.3 and 6.4
 exactly.
+
+## Revision results added in the major revision
+
+`rev14.py` computes the four analyses the reviewers asked for and writes
+`rev14.json` and `loco.json`. Neither needs scene data except for the two
+scene-dependent quantities (the re-lacing yield and the by-range breakdown).
+
+`results/loco.json` — leave-one-camera-out yield for each of the seven
+cameras, at `alpha = 1.0` and `alpha = 1.25`. For each camera the corpus map
+is rebuilt from the other six and `serve` is computed for the held-out
+camera's target. Rig-mean per-camera yield is 23.9% at both alphas. The
+front-narrow telephoto and the back camera both fall to 0.0%.
+
+`results/rev14.json` — four blocks:
+
+    served_by_alpha   served-by count per camera at alpha = 1.0 to 2.0
+    theta_gaps        nearest-resolution neighbour and rank order per camera
+    pitch             rig-mean and per-camera yield under pitch -10 to +10 deg
+    by_range          single-source fraction per target in four range bands
+    relace_yield      scene-dependent yield under azimuth re-lacing at 10/20/30 deg
+
+`results/certificate.json` — the feasibility certificate of Section 6.5 at
+`alpha_eval = 1.25`: two servable (front-left, back-right), four marginal,
+one orphaned (front-narrow). Every camera carries its three lever margins and
+its verdict.
+
+## Reproducing the revision tables
+
+    python tools/analysis/reproduce_revision.py
+
+prints Table 15 (LOCO), the alpha-sensitivity table, the pitch row of
+Table 13, the by-range table and the re-lacing yield line, reading only
+`results/loco.json`, `results/rev14.json` and `results/certificate.json`.
