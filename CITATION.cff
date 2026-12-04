@@ -27,7 +27,7 @@ authors:
     affiliation: "School of Electrical Engineering and Automation, Anhui University"
 preferred-citation:
   type: article
-  title: "Camera-Corpus Reuse after Rig Redesign on an Unmanned Logistics Vehicle: Exact Azimuthal Overlap and a Single-Sequence Reprojection Study"
+  title: "Camera-Corpus Reuse after Rig Redesign on an Unmanned Logistics Vehicle: Azimuthal Overlap, Reprojection and Independent Stereo Validation"
   authors:
     - family-names: Hou
       given-names: Jue

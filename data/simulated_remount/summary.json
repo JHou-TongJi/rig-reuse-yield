@@ -1,0 +1,90 @@
+[
+  {
+    "target": "identity",
+    "alpha": 1.0,
+    "anchors": 6912,
+    "dense_direct_fraction": 1.0,
+    "oracle_count": 6912,
+    "estimated_count": 6912,
+    "false_positive": 0,
+    "false_negative": 0,
+    "rgb_mae": 0.0
+  },
+  {
+    "target": "identity",
+    "alpha": 1.25,
+    "anchors": 6912,
+    "dense_direct_fraction": 1.0,
+    "oracle_count": 6912,
+    "estimated_count": 6912,
+    "false_positive": 0,
+    "false_negative": 0,
+    "rgb_mae": 0.0
+  },
+  {
+    "target": "translation",
+    "alpha": 1.0,
+    "anchors": 6912,
+    "dense_direct_fraction": 0.8547048611111111,
+    "oracle_count": 5894,
+    "estimated_count": 6519,
+    "false_positive": 641,
+    "false_negative": 16,
+    "rgb_mae": 6.351383136472874
+  },
+  {
+    "target": "translation",
+    "alpha": 1.25,
+    "anchors": 6912,
+    "dense_direct_fraction": 0.8547048611111111,
+    "oracle_count": 5894,
+    "estimated_count": 6519,
+    "false_positive": 641,
+    "false_negative": 16,
+    "rgb_mae": 6.351383136472874
+  },
+  {
+    "target": "translation_yaw",
+    "alpha": 1.0,
+    "anchors": 6912,
+    "dense_direct_fraction": 0.7153645833333333,
+    "oracle_count": 4935,
+    "estimated_count": 5542,
+    "false_positive": 658,
+    "false_negative": 51,
+    "rgb_mae": 7.257067244075544
+  },
+  {
+    "target": "translation_yaw",
+    "alpha": 1.25,
+    "anchors": 6912,
+    "dense_direct_fraction": 0.7153645833333333,
+    "oracle_count": 4935,
+    "estimated_count": 5542,
+    "false_positive": 658,
+    "false_negative": 51,
+    "rgb_mae": 7.257067244075544
+  },
+  {
+    "target": "translation_yaw_lens",
+    "alpha": 1.0,
+    "anchors": 6912,
+    "dense_direct_fraction": 0.0,
+    "oracle_count": 0,
+    "estimated_count": 0,
+    "false_positive": 0,
+    "false_negative": 0,
+    "rgb_mae": null
+  },
+  {
+    "target": "translation_yaw_lens",
+    "alpha": 1.25,
+    "anchors": 6912,
+    "dense_direct_fraction": 0.7360590277777778,
+    "oracle_count": 5081,
+    "estimated_count": 5683,
+    "false_positive": 683,
+    "false_negative": 81,
+    "rgb_mae": 7.088509590005279
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "scene": "analytic synthetic fronto-parallel planes",
+  "width": 320,
+  "height": 180,
+  "axes": "right, down, forward",
+  "units": "metres",
+  "planes": [
+    [
+      3.6,
+      -1.25,
+      -0.35,
+      -1.15,
+      1.5
+    ],
+    [
+      5.4,
+      0.5,
+      1.6,
+      -1.4,
+      1.1
+    ],
+    [
+      8.5,
+      -4.1,
+      -1.8,
+      -2.3,
+      1.8
+    ],
+    [
+      15.0,
+      -100.0,
+      100.0,
+      -100.0,
+      100.0
+    ]
+  ],
+  "source": {
+    "centre": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw_deg": 0.0,
+    "focal_px": 235.0
+  },
+  "targets": {
+    "identity": {
+      "centre": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "focal_px": 235.0
+    },
+    "translation": {
+      "centre": [
+        0.45,
+        -0.3,
+        0.1
+      ],
+      "yaw_deg": 0.0,
+      "focal_px": 235.0
+    },
+    "translation_yaw": {
+      "centre": [
+        0.45,
+        -0.3,
+        0.1
+      ],
+      "yaw_deg": 8.0,
+      "focal_px": 235.0
+    },
+    "translation_yaw_lens": {
+      "centre": [
+        0.45,
+        -0.3,
+        0.1
+      ],
+      "yaw_deg": 8.0,
+      "focal_px": 246.75
+    }
+  },
+  "seed": 20261204,
+  "anchor_fraction": 0.12
+}

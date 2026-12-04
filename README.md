@@ -1,6 +1,10 @@
 # Camera-corpus reuse after rig redesign
 
-Reference code and derived records for *Camera-Corpus Reuse after Rig Redesign on an Unmanned Logistics Vehicle: Exact Azimuthal Overlap and a Single-Sequence Reprojection Study*. The calibration-only analysis measures common azimuthal directions. Scene yield counts eligible LiDAR returns. The frame-40 holdout measures RGB transferred from other cameras to a withheld image.
+Reference code and derived records for *Camera-Corpus Reuse after Rig Redesign on an Unmanned Logistics Vehicle: Azimuthal Overlap, Reprojection and Independent Stereo Validation*. The calibration-only analysis measures common azimuthal directions. Scene yield counts eligible LiDAR returns. The frame-40 holdout measures RGB transferred from other cameras to a withheld image.
+
+## Independent stereo and remount tests
+
+KITTI raw stereo from three drives supplies 24 measured frame pairs on a second calibrated vehicle. Calibrated RGB transfer gives mean absolute error 14.04 against 32.71 for the same-pixel control. The generated before/after scene supplies analytic visibility masks under known translations, yaw and lens changes. Rebuild all 29 figures with `python tools/rebuild_manuscript_figures.py`. [Inputs, frame selection and reproduction commands](docs/VALIDATION.md)
 
 ## Reproduce the revision
 
