@@ -24,7 +24,7 @@ Figure 16,"Figure 16. Disocclusion scaling in the 21 shifted-pose cases. (a) Hol
 Figure 17,Figure 17. Delivered learned-branch output for all seven cameras at the three bands of the shifted-pose audit. Down-scaled previews of the pipeline output.,Operator imagery; see the manuscript figure.
 Table 7,"Table 7. Per-camera profile over the 21 shifted-pose cases, with the kernel share for comparison.",tables/table_7.csv
 Figure 18,Figure 18. The telephoto across the three bands: delivered output (top) and vehicle-extension risk mask (bottom). White marks hole pixels on detected vehicles.,Operator imagery; see the manuscript figure.
-Figure 19,"Figure 19. Predicted yield against measured coverage under rig R2. Points cluster near the ceiling, so the level error is small while the ranking carries no information; the telephoto is marked.",figures/figure_19.png
+Figure 19,"Figure 19. Matched R2, frame 40. Each point pairs one camera’s full-corpus return yield with its measured pixel coverage. The mean absolute difference is 2.13 percentage points. Across seven cameras the estimated rank correlation is −0.14 (exact two-sided p = 0.78).",figures/figure_19.png
 Table 8,Table 8. Sensitivity of the yield–coverage agreement to the visibility-test parameters (rig R2).,tables/table_8.csv
 Figure 20,"Figure 20. Sensitivity of (a) mean absolute error and (b) Spearman correlation to grid resolution, dilation and the paired relative and absolute depth margins listed in Table 8.",figures/figure_20.png
 Table 9,"Table 9. Geometry coverage over all 80 key frames, six cameras.",tables/table_9.csv
@@ -41,6 +41,6 @@ Figure 27,Figure 27. Re-lacing the existing hardware. (a) Azimuthal footprints a
 Table 13,Table 13. Bounded re-lacing: azimuth change (°) / resulting cross-camera share (%) per camera.,tables/table_13.csv
 Figure 28,"Figure 28. The reconfiguration-feasibility certificate. Admissible interval for each camera and lever at a quality floor of 95% of the as-built yield: (a) yaw, (b) focal scale, (c) height. Color gives the verdict; the dashed line is the as-built position.",figures/figure_28.png
 Table 14,Table 14. Certificate at Y* = 95% of each camera’s as-built yield: admissible interval per lever and verdict.,tables/table_14.csv
-Figure 29,"Figure 29. Rig-mean yield when every camera is re-mounted in yaw and re-lensed at the same time, (a) at α = 1 and (b) at α = 1.25.",figures/figure_29.png
+Figure 29,"Figure 29. Mean target yield under joint changes in yaw and focal length in V. Each grid cell scores the same change separately for seven targets against fixed source cameras and averages the seven yields. Panels (a) and (b) use α = 1 and 1.25, respectively.",figures/figure_29.png
 Table C1,Table C1. Measured six-source colour transfer at the seven original camera mounts. Anchor counts are occupied target pixels. Strict support uses α = 1. The last column measures unrestricted colour transfer.,tables/table_C1.csv
 Table D1,"Table D1. Matched R2 coverage, return yield and certificate at the 95% relative floor.",tables/table_D1.csv
