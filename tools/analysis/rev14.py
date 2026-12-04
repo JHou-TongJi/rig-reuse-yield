@@ -1,6 +1,7 @@
 """rev14.py -- numbers for the revision: alpha-sensitivity of the served-by count,
 pitch sweep, single-camera coverage by range, and the effect of re-lacing on the
 scene-dependent yield."""
+import argparse
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -18,6 +19,15 @@ def moved(T, d_yaw):
 
 P = load_cloud(); cams = load_source_rig(); rigs = load_rig_transforms()
 TL = [rigs[n][0] for n in CAM_ORDER]; TR = [rigs[n][1] for n in CAM_ORDER]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--aligned", action="store_true", help="use original source camera projections on R-frame points")
+parser.add_argument("--output", type=Path)
+args = parser.parse_args()
+if args.aligned:
+    import geom
+    report = Path(geom.PAPER) / "04_生成结果/generated_images/L4-SE/current_rig/current_rig_report.json"
+    H = np.array(json.loads(report.read_text(encoding="utf-8-sig"))["report"]["T_L_R_view"])
+    TL = geom.aligned_source_poses(cams, H)
 OUT = {}
 
 # ---- 1. served-by count vs alpha, with the theta gaps that decide it
@@ -103,5 +113,5 @@ base = [budget.serve(P, cams, TL, cams[j], TR[j], mu, finest)["Y"] for j in rang
 res["as-built"] = dict(mean=float(np.mean(base)), per=[float(y) for y in base])
 OUT["relace_yield"] = res
 
-json.dump(OUT, open(RESULTS / "rev14.json", "w"), indent=1)
+json.dump(OUT, open(args.output or RESULTS / ("aligned_design.json" if args.aligned else "rev14.json"), "w"), indent=1)
 print("ok")

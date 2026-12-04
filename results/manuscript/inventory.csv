@@ -11,7 +11,7 @@ Figure 8,Figure 8. The lacing constraint. (a) Angular resolution against cross-c
 Table 2,Table 2. Field of view required for a target cross-camera union share on a uniform seven-camera ring.,tables/table_2.csv
 Table 3,"Table 3. Reuse yield, same-name premium and measured coverage.",tables/table_3.csv
 Figure 9,Figure 9. Per-camera reuse yield. Blue: predicted yield against the full corpus; orange: the same with the same-name camera excluded; grey: measured geometry coverage under rig R1. The gap between blue and orange is the same-name premium.,figures/figure_09.png
-Table 4,"Table 4. Decomposition of the yield loss under rig R2, with the same-name camera excluded.",tables/table_4.csv
+Table 4,"Table 4. Decomposition of the yield loss under the virtual control V, with the same-name camera excluded.",tables/table_4.csv
 Figure 10,"Figure 10. Directional coverage of the source rig from the calibration alone. (a) Number of cameras that observe each viewing direction; dashed lines bound the ±15° horizon band. (b) Fraction of azimuth observed by at least one and at least two cameras, by elevation.",figures/figure_10.png
 Figure 11,"Figure 11. Sensitivity of the rig to yaw mounting error. (a) Probability that at least one azimuth is left uncovered, from the closed form and from Monte Carlo. (b) Worst-camera and rig-mean cross-camera share under the same perturbations; the band is the 5–95% range of the worst share.",figures/figure_11.png
 Figure 12,Figure 12. Composition of the measured geometry coverage under rig R2 at frame 40. Blue: current frame of the same camera; green: added by temporal neighbors and other cameras; grey: not covered. The columns on the right give the added and the uncovered shares. Bars refer to final accepted geometry attribution. Pre-gate candidate fractions are given in Table 5.,figures/figure_12.png
@@ -29,10 +29,10 @@ Table 8,Table 8. Sensitivity of the yield–coverage agreement to the visibility
 Figure 20,"Figure 20. Sensitivity of (a) mean absolute error and (b) Spearman correlation to grid resolution, dilation and the paired relative and absolute depth margins listed in Table 8.",figures/figure_20.png
 Table 9,"Table 9. Geometry coverage over all 80 key frames, six cameras.",tables/table_9.csv
 Figure 21,Figure 21. Coverage over time. (a) The 80-frame series for six cameras and the 20-frame back-left series under R1 (dashed). (b) Per-camera means with 95% block-bootstrap intervals; the ticks mark the minima.,figures/figure_21.png
-Figure 22,"Figure 22. Pairwise service matrix under rig R2. Each cell is the share of target camera j’s visible surface that source camera i also observes, (a) at any resolution and (b) only where θi≤θj. Diagonal cells (grey) are the same-name contribution.",figures/figure_22.png
+Figure 22,"Figure 22. Pairwise service matrix under virtual geometry V. Each cell is the share of target camera j’s visible surface that source camera i also observes, (a) at any resolution and (b) only where θi≤θj. Diagonal cells (grey) are the same-name contribution.",figures/figure_22.png
 Figure 23,"Figure 23. Value of each source camera to the corpus. (a) Rig-mean yield lost when one source camera is removed and all seven targets are re-scored. (b) Rig-mean yield of the best corpus of each size, built greedily; labels name the camera added at each step.",figures/figure_23.png
-Figure 24,"Figure 24. Reuse yield by planar range of the visible return under rig R2, (a) against the full corpus and (b) with the same-name camera excluded. Bands with fewer than 50 visible returns are omitted.",figures/figure_24.png
-Table 10,Table 10. Yield (%) by range band under rig R2: full corpus / same-name camera excluded.,tables/table_10.csv
+Figure 24,"Figure 24. Reuse yield by planar range of the visible return under virtual geometry V, (a) against the full corpus and (b) with the same-name camera excluded. Bands with fewer than 50 visible returns are omitted.",figures/figure_24.png
+Table 10,Table 10. Yield (%) by range band under virtual geometry V: full corpus / same-name camera excluded.,tables/table_10.csv
 Figure 25,"Figure 25. Re-specification sweeps: yield of each camera against the original corpus when it is (a) re-mounted in yaw, (b) re-lensed by a focal scale k, or (c) raised or lowered. Each curve modifies one camera; the rest of the corpus is unchanged.",figures/figure_25.png
 Table 11,Table 11. Yield (%) of each camera against the original corpus after re-mounting in yaw.,tables/table_11.csv
 Figure 26,Figure 26. The focal cliff. Rig-mean yield against the focal scale of the target lens for four adequacy tolerances α. The cliff sits at k≈α.,figures/figure_26.png
@@ -43,3 +43,4 @@ Figure 28,"Figure 28. The reconfiguration-feasibility certificate. Admissible in
 Table 14,Table 14. Certificate at Y* = 95% of each camera’s as-built yield: admissible interval per lever and verdict.,tables/table_14.csv
 Figure 29,"Figure 29. Rig-mean yield when every camera is re-mounted in yaw and re-lensed at the same time, (a) at α = 1 and (b) at α = 1.25.",figures/figure_29.png
 Table C1,Table C1. Measured six-source colour transfer at the seven original camera mounts. Anchor counts are occupied target pixels. Strict support uses α = 1. The last column measures unrestricted colour transfer.,tables/table_C1.csv
+Table D1,"Table D1. Matched R2 coverage, return yield and certificate at the 95% relative floor.",tables/table_D1.csv

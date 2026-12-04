@@ -4,6 +4,8 @@ Reference code and derived records for *Camera-Corpus Reuse after Rig Redesign o
 
 ## Reproduce the revision
 
+The [experimental replay](docs/REPLAY.md) supplies the final geometry conventions, Table D1, raw-input commands and corrected Tables 3 and 8. Under coordinate-matched R2, mean absolute error is 2.13 percentage points and Spearman correlation is −0.14.
+
 From the repository root, use Python 3.10 or newer and run:
 
 ```sh

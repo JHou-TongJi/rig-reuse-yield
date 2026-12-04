@@ -12,11 +12,13 @@ Reads only the derived, already-released artefacts in data/audit/:
 from __future__ import annotations
 
 import csv
+import itertools
 import glob
 import json
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import rankdata
 
 from . import lacing as L
 from .config import CAM_ORDER, DATA
@@ -28,16 +30,22 @@ WIDE_RASTER = ("CAM_FRONT_WIDE", "CAM_FRONT_NARROW")   # 3840 px native
 
 
 def spearman(a, b) -> float:
-    a, b = np.asarray(a, float), np.asarray(b, float)
-    return float(np.corrcoef(np.argsort(np.argsort(a)), np.argsort(np.argsort(b)))[0, 1])
+    return float(np.corrcoef(rankdata(np.round(a,12)), rankdata(np.round(b,12)))[0,1])
 
 
 def perm_p(a, b, n=20000, seed=20261030) -> float:
-    rng = np.random.default_rng(seed)
-    obs = abs(spearman(a, b))
-    b = np.asarray(b, float)
-    hits = sum(abs(spearman(a, rng.permutation(b))) >= obs - 1e-12 for _ in range(n))
-    return (hits + 1) / (n + 1)
+    # Only the seven-camera case is enumerated; larger samples retain Monte Carlo.
+    x=rankdata(np.round(a,12))
+    y=rankdata(np.round(b,12))
+    x=x-x.mean()
+    y=y-y.mean()
+    observed=abs(x @ y)
+    if len(y)<=7:
+        null=np.array(list(itertools.permutations(y))) @ x
+        return float(np.mean(np.abs(null)>=observed-1.e-12))
+    rng=np.random.default_rng(seed)
+    hits=sum(abs(x @ rng.permutation(y))>=observed-1.e-12 for _ in range(n))
+    return (hits+1)/(n+1)
 
 
 def rig_frame40() -> dict:

@@ -20,7 +20,7 @@ and its two failure components are separable:
 
 A design rule that follows from the second term alone:
 if the corpus's sharpest camera has focal length f_max, then no target camera
-with f_j > f_max / alpha can be fully served by it.  A narrow target lens is
+with f_j > alpha * f_max can be fully served by it.  A narrow target lens is
 structurally orphaned by a corpus of wide ones, no matter where it is mounted.
 """
 import os
@@ -76,10 +76,10 @@ def serve(P, cams, poses, ct, Tt, mu, finest, alpha=1.0, nx=480, ny=270,
           dil=2, tol=0.05, floor=0.40, exclude=-1):
     """Score one target camera against a precomputed corpus map."""
     u, v, z, inbox, g = _bins(P, ct, Tt, nx, ny, dil)
-    V = inbox & np.isfinite(g[np.clip(np.nan_to_num(v / ct["H"] * ny), 0, ny - 1).astype(int) * nx +
-                               np.clip(np.nan_to_num(u / ct["W"] * nx), 0, nx - 1).astype(int)])
-    V = inbox & (z <= g[np.clip(np.nan_to_num(v / ct["H"] * ny), 0, ny - 1).astype(int) * nx +
-                        np.clip(np.nan_to_num(u / ct["W"] * nx), 0, nx - 1).astype(int)] * 1.05 + 0.4)
+    row = np.clip(np.nan_to_num(v / ct["H"] * ny), 0, ny - 1).astype(int)
+    col = np.clip(np.nan_to_num(u / ct["W"] * nx), 0, nx - 1).astype(int)
+    nearest = g[row * nx + col]
+    V = inbox & np.isfinite(nearest) & (z <= nearest * (1 + tol) + floor)
     sel = V
     n = max(int(sel.sum()), 1)
     m = mu[sel].copy()
