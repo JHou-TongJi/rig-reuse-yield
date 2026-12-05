@@ -23,7 +23,7 @@ def load(name):
 
 
 def table_loco(loco):
-    print('Table 15. Leave-one-camera-out yield.')
+    print('Table 10b. Leave-one-camera-out yield.')
     print(f"{'camera':<18}{'Y(1.0)':>9}{'Y(1.25)':>9}{'frame':>8}{'sample':>8}")
     for c in loco:
         print(f"{c['name']:<18}{c['Y1']:>8.1%}{c['Y125']:>9.1%}"
@@ -34,7 +34,7 @@ def table_loco(loco):
 
 
 def table_alpha(rev):
-    print('Alpha sensitivity of the served-by count.')
+    print('Table 8b. Alpha sensitivity of the served-by count N(j).')
     alphas = ['1.0', '1.05', '1.1', '1.25', '1.5', '2.0']
     print(f"{'camera':<18}" + ''.join(f"{a:>7}" for a in alphas))
     for i, name in enumerate(ORDER):
@@ -51,7 +51,7 @@ def table_theta_gaps(rev):
 
 
 def table_pitch(rev):
-    print('Table 13 row 3. Pitch sweep.')
+    print('Table 11b. Pitch sweep.')
     for alpha in ('1.0', '1.25'):
         print(f"  alpha = {alpha}")
         for ang, mean, per in rev['pitch'][alpha]:

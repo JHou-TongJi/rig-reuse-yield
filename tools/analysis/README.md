@@ -52,6 +52,6 @@ its verdict.
 
     python tools/analysis/reproduce_revision.py
 
-prints Table 15 (LOCO), the alpha-sensitivity table, the pitch row of
-Table 13, the by-range table and the re-lacing yield line, reading only
+prints Table 10b (LOCO), Table 8b (alpha sensitivity), Table 11b (pitch
+sweep), the by-range table and the re-lacing yield line, reading only
 `results/loco.json`, `results/rev14.json` and `results/certificate.json`.
