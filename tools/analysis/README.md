@@ -55,3 +55,24 @@ its verdict.
 prints Table 10b (LOCO), Table 8b (alpha sensitivity), Table 11b (pitch
 sweep), the by-range table and the re-lacing yield line, reading only
 `results/loco.json`, `results/rev14.json` and `results/certificate.json`.
+
+## External-rig validation (Section 5.12, Table 10c)
+
+    python tools/analysis/kitti_external.py --root /path/to/kitti --output results/kitti_external.json
+
+Runs the framework unchanged on the KITTI raw colour stereo pair, which is a
+different vehicle at a different site with a calibration published by a
+different group. For every case the target camera's own image is withheld, so
+the corpus is a genuine one-camera corpus, and three tiers are reported: the
+exact kernel share, the sweep-based geometric share after the visibility and
+occlusion test, and the image-level photometric share.
+
+The photometric criterion is relative and needs no threshold: a pixel counts as
+evidenced only when the geometric warp from the other camera beats copying that
+pixel in place. Pass `--skip-robustness` to omit the seven visibility-parameter
+settings.
+
+The KITTI archive is not redistributed with this repository. Point `--root` at
+a local copy in the standard layout (`2011_09_26/calib_cam_to_cam.txt` and
+`2011_09_26/2011_09_26_drive_*/`). `tests/test_external.py` checks the released
+summary without needing the archive.

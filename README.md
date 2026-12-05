@@ -45,6 +45,21 @@ Four new result files reproduce every table added in the revision:
 - `results/certificate.json` — the feasibility certificate, Table 14, at
   alpha_eval = 1.25: 2 servable, 4 marginal, 1 orphaned (front-narrow, height
   margin 0.099 m < 0.2 m).
+- `results/kitti_external.json` — the external-rig validation, Section 5.12 and
+  Table 10c. The framework is run unchanged on the KITTI raw colour stereo pair
+  (2011_09_26, drives 0005/0013/0091, 48 camera cases), a vehicle and a
+  calibration it was not fitted to. The exact kernel share, the sweep-based
+  geometric share and the image-level photometric share nest in all 48 cases at
+  100%, 93.4% and 73.2%, and the geometric prediction ranks the cases at
+  Spearman 0.63 while overstating them by 20.2 points. That bias is stable
+  across seven visibility-parameter settings. Reproduce with
+
+      python tools/analysis/kitti_external.py --root /path/to/kitti --output out.json
+
+  The KITTI archive is not redistributed here; pass `--download` semantics are
+  left to the user, since the raw data is fetched from the official servers
+  under its own licence. `tests/test_external.py` checks the released summary
+  without needing the archive.
 
 ### Results on the reference rig
 
@@ -105,7 +120,7 @@ git clone https://github.com/JHou-TongJi/rig-reuse-yield
 cd rig-reuse-yield
 pip install -r requirements.txt
 python -m rigreuse          # lacing analysis -> results/
-python -m pytest tests -q   # 20 tests: kernel identities, audit data, re-lacing
+python -m pytest tests -q   # 27 tests: kernel identities, audit data, re-lacing, external rig
 ```
 
 No scene, no point cloud and no rendering are required for any number in the
