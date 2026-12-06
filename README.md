@@ -50,9 +50,12 @@ Four new result files reproduce every table added in the revision:
   (2011_09_26, drives 0005/0013/0091, 48 camera cases), a vehicle and a
   calibration it was not fitted to. The exact kernel share, the sweep-based
   geometric share and the image-level photometric share nest in all 48 cases at
-  100%, 93.4% and 73.2%, and the geometric prediction ranks the cases at
-  Spearman 0.63 while overstating them by 20.2 points. That bias is stable
-  across seven visibility-parameter settings. Reproduce with
+  100%, 93.4% and 68.6% of the target camera's visible LiDAR surface, which is
+  the denominator the geometric tier uses; over the raster overlap the same
+  photometric check gives 73.2% and an overstatement of 20.2 points instead of
+  24.8. The geometric prediction ranks the 48 cases at Pearson 0.78 and
+  Spearman 0.72 on the surface denominator. That bias is stable across seven
+  visibility-parameter settings. Reproduce with
 
       python tools/analysis/kitti_external.py --root /path/to/kitti --output out.json
 

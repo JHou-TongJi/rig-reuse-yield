@@ -33,8 +33,25 @@ def test_layer_means_match_the_manuscript(report):
     layers = report["layers"]
     assert layers["kernel_share"] == pytest.approx(1.0)
     assert layers["geometry_mean"] == pytest.approx(0.934, abs=5e-4)
-    assert layers["photometric_mean"] == pytest.approx(0.732, abs=5e-4)
+    # the figure the manuscript quotes: same denominator as geometry_mean
+    assert layers["photometric_mean_surface"] == pytest.approx(0.686, abs=5e-4)
     assert layers["nested_all_cases"] is True
+
+
+def test_photometric_is_reported_on_two_denominators(report):
+    """68.6% over the target's visible surface, 73.2% over the raster overlap.
+
+    The surface figure is the one comparable with the geometric tier, so the
+    two must stay distinct in the release rather than being quoted as one.
+    """
+    layers = report["layers"]
+    assert layers["photometric_mean_overlap"] == pytest.approx(0.732, abs=5e-4)
+    assert layers["photometric_mean_surface"] < layers["photometric_mean_overlap"]
+    assert report["summary"]["measured_surface_mean"] == pytest.approx(
+        layers["photometric_mean_surface"], abs=1e-4)
+    # the denominators really differ in size
+    s = report["summary"]
+    assert s["surface_points_mean"] > s["sampled_points_mean"]
 
 
 def test_warp_beats_same_pixel_reuse(report):
@@ -45,9 +62,11 @@ def test_warp_beats_same_pixel_reuse(report):
 
 
 def test_agreement_is_positive_but_not_perfect(report):
+    """Pearson 0.78 and Spearman 0.72 on the surface denominator."""
     layers = report["layers"]
-    assert 0.4 < layers["pearson_geom_vs_photo"] < 0.9
-    assert 0.4 < layers["spearman_geom_vs_photo"] < 0.9
+    assert layers["pearson_surface"] == pytest.approx(0.78, abs=1e-2)
+    assert layers["spearman_surface"] == pytest.approx(0.72, abs=1e-2)
+    assert layers["pearson_overlap"] < layers["pearson_surface"]
 
 
 def test_robustness_never_closes_the_gap(report):

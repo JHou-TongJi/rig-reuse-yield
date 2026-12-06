@@ -169,12 +169,38 @@ def warp_error(points, models, target, source):
 
     err_warp = np.abs(warped - truth).mean(axis=1)
     err_direct = np.abs(direct - truth).mean(axis=1)
+    beats = err_warp < err_direct
+
+    # Two denominators, both reported so that neither is mistaken for the other.
+    #
+    # measured         over the points that land in both rasters and are visible
+    #                  to the target: of those, the share the source image
+    #                  reproduces better than same-pixel reuse.  A statement
+    #                  about the overlap of the two cameras.
+    # measured_surface over the target's whole visible LiDAR surface: the share
+    #                  the source image evidences at all.  A point the source
+    #                  camera does not see, or sees nothing of, counts as
+    #                  unevidenced.  This shares its denominator with
+    #                  `predicted`, so the two are directly comparable.
+    vis_s = visible_surface(points, sm)
+    joint = vis_t & vis_s
+    # a point in `joint` that also lands in both rasters is one of `use`
+    jointly_usable = int((vis_t & vis_s & both).sum())
+    if jointly_usable:
+        sel = np.zeros(len(points), bool)
+        sel[np.where(use)[0]] = beats
+        evidenced = int((joint & sel).sum())
+    else:
+        evidenced = 0
+    on_surface = int(vis_t.sum())
+
     return dict(
         n=int(use.sum()),
+        surface_points=on_surface,
         warp_mae=float(err_warp.mean()),
         direct_mae=float(err_direct.mean()),
-        # relative criterion: the warp has to beat copying the pixel in place
-        measured=float((err_warp < err_direct).mean()),
+        measured=float(beats.mean()),
+        measured_surface=float(evidenced / max(on_surface, 1)),
         warp_beats_direct_ratio=float(err_warp.mean() / max(err_direct.mean(), 1e-9)),
     )
 
@@ -230,10 +256,14 @@ def summarise(rows):
             warp_mae=float(np.mean([r["warp_mae"] for r in sel])),
             direct_mae=float(np.mean([r["direct_mae"] for r in sel])),
         )
+    surf = np.array([r.get("measured_surface", np.nan) for r in rows])
     return dict(
         n=len(rows),
         predicted_mean=float(pred.mean()),
         measured_mean=float(meas.mean()),
+        measured_surface_mean=float(np.nanmean(surf)),
+        surface_points_mean=float(np.mean([r.get("surface_points", 0) for r in rows])),
+        sampled_points_mean=float(np.mean([r["n"] for r in rows])),
         bias=float(err.mean()),
         mae=float(np.abs(err).mean()),
         max_abs=float(np.abs(err).max()),
