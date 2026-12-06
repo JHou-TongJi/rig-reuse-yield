@@ -1,6 +1,6 @@
 """Geometry core: camera models, LiDAR support kernel, visibility."""
 import os
-import json, os
+import json
 import numpy as np
 
 PAPER = os.environ.get("RIGREUSE_PAPER", "private")
@@ -17,7 +17,9 @@ COV_R2 = dict(zip(CAM_ORDER, [0.9837596, 0.9895679, 0.9863464, 0.9555015,
 
 
 def load_source_rig():
-    """Seven source cameras from the per-frame calibration (R-frame extrinsic)."""
+    """Seven cameras with native intrinsics and original LiDAR-to-camera extrinsics.
+
+    T_Ci_R is the historical dictionary key for the original calibration E_i."""
     cfg = json.load(open(os.path.join(PAPER, "02_数据说明/camera_config.json")))
     cams = []
     for c in cfg:
@@ -27,6 +29,11 @@ def load_source_rig():
         cams.append(dict(T_Ci_R=E, fx=fx, fy=fy, cx=cx, cy=cy,
                          W=c["width"], H=c["height"]))
     return cams
+
+
+def aligned_source_poses(cameras, lidar_from_target):
+    """Map exported R-frame points through R-to-L and then the native camera extrinsic."""
+    return [camera["T_Ci_R"] @ lidar_from_target for camera in cameras]
 
 
 def load_rig_transforms():

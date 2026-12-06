@@ -1,77 +1,25 @@
-# Method
+# Quantities used in the revised manuscript
 
-Two layers, with very different epistemic status.
+## Shared directions (Equations 1–3)
 
-## 1. The lacing kernel (exact)
+For azimuth aᵢ and horizontal field of view wᵢ, camera i covers the circular interval Fᵢ = [aᵢ − wᵢ/2, aᵢ + wᵢ/2] modulo 360°. Its directional share is σᵢ = |Fᵢ ∩ (⋃ⱼ≠ᵢ Fⱼ)| / |Fᵢ|. A hole-free uniform ring satisfies n w = 360° (1 + ρ). Its union share is min(1, 2ρ/(1 + ρ)). These are exact interval calculations. Finite-range visibility additionally depends on mount translations, depth and occluders.
 
-For camera *i* with azimuth *aᵢ* and horizontal field of view *wᵢ*, its
-azimuthal footprint is the arc
+## Sampled return yield (Equations 4 and 5)
 
-    Fᵢ = [aᵢ − wᵢ/2, aᵢ + wᵢ/2]   on Z₃₆₀
+V(j) contains target-visible sweep returns. Project each return into the target camera, apply the frustum and positive-depth tests, bin the returns and take the smallest depth in each bin. Apply the minimum filter in the selected square neighbourhood. Accept a return at depth z when z ≤ (1 + tol) z_nearest + floor. Apply the same rule to each source. The default grid is 480 × 270 with a radius of two bins, tol = 0.05 and floor = 0.40 m. Table 3 uses 320 × 180 for both source-pool comparisons. Table 8 varies these settings symmetrically.
 
-and its cross-camera share is
+For each return in V(j), count it once if any visible source i has θᵢ ≤ αθⱼ, where θ = 1/fₓ at the optical axis. Divide the count by |V(j)| to obtain Y(j; C) for source pool C. The difference Δⱼ = Y(j; C) − Y(j; C excluding j) measures support lost when the corresponding historical stream is removed.
 
-    σᵢ = |Fᵢ ∩ ⋃_{j≠i} Fⱼ| / |Fᵢ|                                    (1)
+| Loss term | Returns that fail |
+|---|---|
+| Frame | The return falls outside every source frustum. |
+| Depth | A source frustum contains the return, but the return fails the visibility test in every such source. |
+| Sampling | One or more sources see the return, but all visible sources exceed αθⱼ. |
 
-Equation (1) is set algebra on 1D arcs. It needs no scene, no point cloud, no
-depth, no rendering and no learned model, and it is exact to machine precision.
-It is the quantity a rig designer controls and the quantity a corpus consumer
-inherits.
+## Optical eligibility and the design screen (Equation 6)
 
-For a **uniform** ring (*aᵢ* = 360*i*/*n*, *wᵢ* = *w*):
+N(j) counts optically eligible sources before testing visibility. The strict rule uses α = 1. In this calibration the telephoto has one eligible source, its own stream. For the mixed-policy design screen, the upward focal margin uses α = 1.25. The estimated margins are conditional on the sampled scene, yield floor and source configuration. Learned synthesis and temporal aggregation can use different evidence.
 
-    n · w = 360 (1 + ρ),  ρ ≥ 0                                        (2)
-    σ    = ρ / (1 + ρ)                one neighbour
-    σ    = min(1, 2ρ/(1 + ρ))         both neighbours (the union)
+## Comparison with the measured rig
 
-so the ceiling on cross-camera support for a uniform ring is 2ρ/(1+ρ), and any
-design that raises it pays for it in field of view per camera, hence in angular
-resolution θ = w/W at a fixed raster width W.
-
-## 2. Reuse yield (approximate)
-
-Let V(j) be the sweep returns visible from target camera j — inside its frustum
-and not behind a nearer return in its own 320 × 180 visibility grid (tolerance
-5 % of depth + 0.40 m). Then
-
-    Y(j; C) = |{p ∈ V(j) : ∃ i∈C, p∈V(i), θᵢ ≤ θⱼ}| / |V(j)|          (3)
-
-The adequacy condition θᵢ ≤ θⱼ is not a weighting: a coarser source cannot seed
-a target pixel without upsampling, so it is not evidence at the target's
-resolution.
-
-Three losses, each mapping to one design lever:
-
-| Term | Meaning | Lever |
-|---|---|---|
-| frame loss | no corpus camera sees the surface | where cameras point |
-| depth loss | seen but hidden behind nearer structure | baseline |
-| sample loss | served only by coarser cameras | focal-length distribution |
-
-The **same-name premium** is
-
-    σⱼ = Y(j; C) − Y(j; C \ {j})                                       (4)
-
-the coverage that exists only because the camera being reconstructed was in the
-corpus. It bounds how much of a reported coverage figure survives an actual
-platform change.
-
-## 3. Focal-length admissibility
-
-From Equation (3), the number of corpus cameras able to serve camera j is
-
-    N(j) = |{ i : θᵢ ≤ θⱼ }|                                            (5)
-
-This is a hard necessary condition. A rig holding one telephoto among wide
-lenses orphans that telephoto, and no reprojection method, baseline or
-completion model repairs it.
-
-## Status of each claim
-
-| Claim | Depends on | Status |
-|---|---|---|
-| Equation (1), (2) | calibration only | exact, identity |
-| Equation (5) | calibration only | follows from the definition of θ |
-| Equation (3), level | sweep + calibration | MAE 2.15 pts on rig R2 |
-| Equation (3), ranking | sweep + calibration | **fails** (Spearman 0.14) |
-| σ of Equation (4) | sweep + calibration | reported with the same caveat as (3) |
+The source camera pose for a return expressed in the exported R frame is EᵢH, where H maps target-frame coordinates to original LiDAR coordinates. With the corresponding source retained, matched R2 return yield differed from frame-40 measured pixel coverage by 2.13 percentage points in mean absolute error. The estimated camera rank correlation was −0.14 (seven cameras, exact two-sided p = 0.78). The virtual control V retains the historical design-sweep geometry. See the [replay record](REPLAY.md) for the transforms, aggregated denominators, sensitivity results and reproducibility commands.

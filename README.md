@@ -201,3 +201,27 @@ The reprojection pipeline and provenance audit that this analysis bounds:
 ## License
 
 Apache-2.0. See `LICENSE`.
+
+## Release-branch material merged into this tree
+
+`main` now also carries the material that was developed on the revision branch:
+
+- `docs/REPLAY.md` — the final geometry conventions, the V/R2 distinction, the
+  raw-input commands and the corrected Tables 3 and 8.
+- `docs/VALIDATION.md` — inputs, frame selection and commands for the
+  independent KITTI stereo test and the generated remount pairs.
+- `tools/heldout_rgb.py`, `results/heldout_rgb.json` — the source-withheld RGB
+  transfer. Under strict sampling the seven-camera mean is 26.7% of occupied
+  target pixels and 2.50% of the full 960 x 540 raster. The denominators are
+  pixels, not LiDAR returns, so these are not interchangeable with the
+  LiDAR-surface shares; both are stated with their denominator.
+- `tools/revision_checks.py`, `results/pitch_local_x.json`,
+  `results/angular_check.json`, `results/aligned_design.json` — local-axis pitch
+  sweep, direction-only layout checks, and the matched design margins.
+- `docs/R1.md` — experiment definitions, figure and table inventory, private
+  input requirements and code provenance.
+
+Under coordinate-matched R2 the agreement with measured coverage is a mean
+absolute error of 2.13 percentage points and a Spearman correlation of -0.14;
+the 2.15 and +0.14 that earlier drafts quoted belong to the virtual mount
+control V and are labelled as such wherever they are retained.
