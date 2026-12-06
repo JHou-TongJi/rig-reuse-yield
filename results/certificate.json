@@ -41,7 +41,8 @@
     "yaw": false,
     "lens": true,
     "height": true
-   }
+   },
+   "served_by_alpha_eval": 7
   },
   {
    "name": "CAM_FRONT_LEFT",
@@ -71,7 +72,8 @@
     "yaw": true,
     "lens": true,
     "height": true
-   }
+   },
+   "served_by_alpha_eval": 7
   },
   {
    "name": "CAM_FRONT_RIGHT",
@@ -101,7 +103,8 @@
     "yaw": false,
     "lens": true,
     "height": true
-   }
+   },
+   "served_by_alpha_eval": 7
   },
   {
    "name": "CAM_BACK_RIGHT",
@@ -131,7 +134,8 @@
     "yaw": true,
     "lens": true,
     "height": true
-   }
+   },
+   "served_by_alpha_eval": 7
   },
   {
    "name": "CAM_BACK",
@@ -161,7 +165,8 @@
     "yaw": false,
     "lens": true,
     "height": true
-   }
+   },
+   "served_by_alpha_eval": 3
   },
   {
    "name": "CAM_FRONT_WIDE",
@@ -191,7 +196,8 @@
     "yaw": false,
     "lens": true,
     "height": true
-   }
+   },
+   "served_by_alpha_eval": 3
   },
   {
    "name": "CAM_FRONT_NARROW",
@@ -221,10 +227,12 @@
     "yaw": false,
     "lens": true,
     "height": false
-   }
+   },
+   "served_by_alpha_eval": 1
   }
  ],
  "n_servable": 2,
  "n_marginal": 4,
- "n_orphaned": 1
+ "n_orphaned": 1,
+ "note_served_by": "served_by counts corpus cameras that resolve a target as finely as the target resolves itself at the strict alpha = 1.0 of Table 1 (7, 6, 4, 5, 3, 2, 1). The verdicts of Table 14 are decided at alpha_eval = 1.25, where the same count is served_by_alpha_eval (7, 7, 7, 7, 3, 3, 1); the two must not be quoted interchangeably."
 }

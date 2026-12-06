@@ -24,7 +24,13 @@ def test_case_count(report):
 
 
 def test_three_tiers_nest_in_every_case(report):
-    """Kernel >= geometry >= photometry, case by case, not merely on average."""
+    """Geometry >= photometry in every case.
+
+    This is a regression test on the implementation, not evidence for the
+    manuscript: the photometric count is taken over jointly visible points, so
+    the inequality is guaranteed by construction and a full pass says only that
+    the code does what it claims. Do not cite it as confirmation of a bound.
+    """
     for row in report["rows"]:
         assert 0.0 <= row["measured"] <= row["predicted"] <= 1.0
 

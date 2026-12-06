@@ -182,6 +182,16 @@ def warp_error(points, models, target, source):
     #                  camera does not see, or sees nothing of, counts as
     #                  unevidenced.  This shares its denominator with
     #                  `predicted`, so the two are directly comparable.
+    #
+    # NOTE ON THE ORDERING.  `evidenced` is a subset of `joint`, so
+    # measured_surface <= predicted holds for every case *by construction*, not
+    # as an empirical result: a point must be jointly visible before the
+    # photometric test is even applied to it.  The 48/48 ordering therefore
+    # confirms that the implementation matches its own definition and nothing
+    # more; it is not evidence that the geometry bounds image-level reuse.  The
+    # empirical content of this test is (a) the size of the gap between the two
+    # tiers on the shared denominator and (b) whether `predicted` orders the
+    # cases at all (pearson_surface / spearman_surface in the summary).
     vis_s = visible_surface(points, sm)
     joint = vis_t & vis_s
     # a point in `joint` that also lands in both rasters is one of `use`
