@@ -6,7 +6,7 @@ For azimuth aᵢ and horizontal field of view wᵢ, camera i covers the circular
 
 ## Sampled return yield (Equations 4 and 5)
 
-V(j) contains target-visible sweep returns. Project each return into the target camera, apply the frustum and positive-depth tests, bin the returns and take the smallest depth in each bin. Apply the minimum filter in the selected square neighbourhood. Accept a return at depth z when z ≤ (1 + tol) z_nearest + floor. Apply the same rule to each source. The default grid is 480 × 270 with a radius of two bins, tol = 0.05 and floor = 0.40 m. Table 3 uses 320 × 180 for both source-pool comparisons. Table 8 varies these settings symmetrically.
+V(j) contains target-visible sweep returns. Project each return into the target camera, apply the frustum and positive-depth tests, bin the returns and take the smallest depth in each bin. Apply the minimum filter in the selected square neighbourhood. Accept a return at depth z when z ≤ (1 + tol) z_nearest + floor. Apply the same rule to each source. The default grid is 480 × 270 with a radius of two bins, tol = 0.05 and floor = 0.40 m. Table 3 reports V with the full pool at 480 × 270 and source removal at 320 × 180 (mean difference 75.43 points). The common-grid check uses 320 × 180 for both pools (74.33 points). Table 8 varies these settings symmetrically.
 
 For each return in V(j), count it once if any visible source i has θᵢ ≤ αθⱼ, where θ = 1/fₓ at the optical axis. Divide the count by |V(j)| to obtain Y(j; C) for source pool C. The difference Δⱼ = Y(j; C) − Y(j; C excluding j) measures support lost when the corresponding historical stream is removed.
 

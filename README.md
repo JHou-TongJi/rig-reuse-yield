@@ -31,7 +31,7 @@ alone, before any driving:
 
 ### Major-revision analyses (reviewer round 1)
 
-Four new result files reproduce every table added in the revision:
+For the current numbered displays, see [the submission index](docs/SUBMISSION_INDEX.md). Table 11b uses the camera-local horizontal-axis sweep in results/pitch_local_x.json. Its strict macro means are 86.87%, 96.92% and 82.64% at −10°, 0° and +10°. Run:
 
     python tools/analysis/reproduce_revision.py
 
@@ -39,8 +39,7 @@ Four new result files reproduce every table added in the revision:
   at alpha=1.0 (24.2% at 1.25) versus 96.9% with the same-name source; the
   front-narrow telephoto and the back camera fall to 0.0%.
 - `results/rev14.json` — alpha sensitivity of the served-by count, Table 8b
-  (the cliff disappears at alpha >= 1.05), the pitch sweep, Table 11b (rig
-  mean 96.9% -> 85.9% at +-10 deg), the by-range single-source breakdown, and
+  (all four surround cameras have seven eligible sources by alpha = 1.05), the by-range breakdown, and
   the re-lacing scene-dependent yield cost (96.92% -> 96.30% at +-10 deg).
 - `results/certificate.json` — the feasibility certificate, Table 14, at
   alpha_eval = 1.25: 2 servable, 4 marginal, 1 orphaned (front-narrow, height
@@ -48,20 +47,16 @@ Four new result files reproduce every table added in the revision:
 - `results/kitti_external.json` — the external-rig validation, Section 5.12 and
   Table 10c. The framework is run unchanged on the KITTI raw colour stereo pair
   (2011_09_26, drives 0005/0013/0091, 48 camera cases), a vehicle and a
-  calibration it was not fitted to. The exact kernel share, the sweep-based
-  geometric share and the image-level photometric share nest in all 48 cases at
-  100%, 93.4% and 68.6% of the target camera's visible LiDAR surface, which is
-  the denominator the geometric tier uses; over the raster overlap the same
+  calibration it was not fitted to. The angular footprints overlap completely.
+  Geometric and photometric shares are 93.4% and 68.6% of target-visible returns; over the raster overlap the same
   photometric check gives 73.2% and an overstatement of 20.2 points instead of
-  24.8. The geometric prediction ranks the 48 cases at Pearson 0.78 and
+  24.7. The geometric prediction ranks the 48 cases at Pearson 0.78 and
   Spearman 0.72 on the surface denominator. That bias is stable across seven
   visibility-parameter settings. Reproduce with
 
       python tools/analysis/kitti_external.py --root /path/to/kitti --output out.json
 
-  The KITTI archive is not redistributed here; pass `--download` semantics are
-  left to the user, since the raw data is fetched from the official servers
-  under its own licence. `tests/test_external.py` checks the released summary
+  Raw KITTI inputs are available from the benchmark under its own licence. `tests/test_external.py` checks the released summary
   without needing the archive.
 
 ### Results on the reference rig
@@ -123,7 +118,7 @@ git clone https://github.com/JHou-TongJi/rig-reuse-yield
 cd rig-reuse-yield
 pip install -r requirements.txt
 python -m rigreuse          # lacing analysis -> results/
-python -m pytest tests -q   # 27 tests: kernel identities, audit data, re-lacing, external rig
+python -m pytest tests -q   # kernel identities, audit data, re-lacing, external rig
 ```
 
 No scene, no point cloud and no rendering are required for any number in the
@@ -140,8 +135,8 @@ This is the most important thing to know about the package.
 measured per-camera values to 4 × 10⁻⁵ and is exact for any rig.
 
 `rigreuse.yield_` computes reuse yield against a LiDAR sweep. It reproduces the
-**level** of measured coverage (MAE 2.15 points on rig R2) but **not the
-ranking** across cameras (Spearman 0.14). The manuscript reports this failure in
+**level** of measured coverage (MAE 2.13 points on matched rig R2) but **not the
+ranking** across cameras (Spearman −0.14). The manuscript reports this failure in
 Section 5.6 and rests no conclusion on the ranking. Use the scene-dependent term
 on a whole rig, never to choose between cameras.
 

@@ -32,14 +32,14 @@ scene-dependent quantities (the re-lacing yield and the by-range breakdown).
 `results/loco.json` — leave-one-camera-out yield for each of the seven
 cameras, at `alpha = 1.0` and `alpha = 1.25`. For each camera the corpus map
 is rebuilt from the other six and `serve` is computed for the held-out
-camera's target. Rig-mean per-camera yield is 23.9% at both alphas. The
+camera's target. Rig-mean per-camera yield is 23.9% at α = 1 and 24.2% at α = 1.25. The
 front-narrow telephoto and the back camera both fall to 0.0%.
 
 `results/rev14.json` — four blocks:
 
     served_by_alpha   served-by count per camera at alpha = 1.0 to 2.0
     theta_gaps        nearest-resolution neighbour and rank order per camera
-    pitch             rig-mean and per-camera yield under pitch -10 to +10 deg
+    pitch             per-alpha sweep; Table 11b uses the equivalent per-angle record results/pitch_local_x.json (local horizontal axis)
     by_range          single-source fraction per target in four range bands
     relace_yield      scene-dependent yield under azimuth re-lacing at 10/20/30 deg
 

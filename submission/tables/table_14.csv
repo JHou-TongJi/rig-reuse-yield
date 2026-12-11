@@ -1,0 +1,8 @@
+﻿Camera,Yaw − (°),Yaw + (°),k min,k max,Height − (m),Height + (m),"k max, α=1.25",Verdict
+Back Left,19.9,6.9,0.884,1.006,0.40,0.96,1.21,Marginal
+Front Left,60.0,13.8,0.822,1.010,0.40,1.10,1.21,Servable
+Front Right,8.1,47.9,0.792,1.011,0.29,0.98,1.21,Marginal
+Back Right,10.0,23.1,0.814,1.006,0.40,1.50,1.20,Servable
+Back,2.4,2.9,0.942,1.005,0.40,1.11,1.20,Marginal
+Front Wide,5.0,2.9,0.958,1.006,0.34,1.16,1.21,Marginal
+Front Narrow,1.4,1.5,0.972,1.005,0.10,1.50,1.21,Orphaned

@@ -1,5 +1,7 @@
 # Rebuilding the manuscript plots
 
+For submission numbering, see [the current index](../../docs/SUBMISSION_INDEX.md). The entries below use historical figure numbers.
+
 From the repository root, run `python tools/rebuild_existing_figures.py --output-dir rebuilt_figures`. The command draws the following 21 figures from numerical inputs without reading manuscript PNGs or operator files. For a subset, add e.g. `--figures 10 11 22`. The revision plots for Figures 9, 13, 19 and 20 have their own entry point, `tools/plot_replay.py`.
 
 | Figure | Numerical source and plotted quantity |

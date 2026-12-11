@@ -87,7 +87,7 @@ def fov_for_union(union_share: float, n: int) -> float:
 
 
 def theta(fov_deg: float, width_px: int) -> float:
-    """Angular resolution, degrees per pixel."""
+    """Field-average spacing in degrees per pixel for the uniform-ring design map."""
     return fov_deg / width_px
 
 

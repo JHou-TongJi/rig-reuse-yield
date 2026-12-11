@@ -2,13 +2,10 @@
 """Figure for the external-rig validation (Section 5.12): predicted versus
 photometric share across the 48 KITTI cases.
 
-The figure has to carry the double conclusion the table cannot show at a
-glance: the prediction orders the cases (the residual panel has slope) and it
-sits systematically above the identity line by about 24.7 points, so the
-ordering is real while the level does not transfer without that correction.
-Because the offset is large and the predicted range narrow, a single scatter
-compresses the cloud into one corner, which is why panel (b) plots the same 48
-residuals on their own scale.
+Panel (a) plots the paired shares used to calculate Spearman's rank
+correlation. Panel (b) shows how the signed residual (photometric minus
+predicted share) varies with the predicted share. Its fitted line is an
+ordinary least-squares regression of the residual on the prediction.
 
 Style matches the rest of the figure set: DejaVu Sans, the manuscript palette,
 400 dpi, 3.3 in wide.
@@ -69,7 +66,7 @@ bx.text(0.03, 0.86, "dotted: mean $-$%.1f pts\nred: least-squares fit" % abs(bia
         transform=bx.transAxes, fontsize=4.4, color="#333333", ha="left", va="top",
         linespacing=1.3)
 bx.set_xlim(86, 99)
-bx.set_ylim(-33, 2)
+bx.set_ylim(5 * np.floor(res.min() / 5), 2)
 bx.set_xlabel("predicted share (%)", fontsize=6)
 bx.set_ylabel("photometric $-$ predicted (pts)", fontsize=6)
 bx.tick_params(labelsize=5.5, length=2)

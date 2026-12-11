@@ -33,7 +33,7 @@ def table_alpha(rev):
 def main():
     table_loco(load("loco.json"))
     table_alpha(load("rev14.json"))
-    print("Table C1. Frame-40 source-withheld RGB transfer")
+    print("Section 5.11. Frame-40 source-withheld RGB transfer")
     rows = load("heldout_rgb.json")
     for alpha in (1.0, 1.25, None):
         selected = [r for r in rows if r["alpha"]==alpha]
@@ -59,10 +59,21 @@ def main():
     print("\nSection 6.4. Virtual control V, fixed-target full-corpus yield after re-lacing")
     for bound,d in rev["relace_yield"].items():
         print(bound, f"{d['mean']:.2%}")
-    print("\nTable 14. Mixed policy. Strict optical eligibility, relaxed upward lens margin.")
-    for r in load("certificate.json")["cameras"]:
-        print(r["name"],r["verdict"],r["flag"])
-    print("\nTables 1-14, C1 and D1 are available in results/manuscript/tables/.")
+    print("\nTable 14. Source eligibility and upward lens margin at alpha = 1.25.")
+    cameras = load("certificate.json")["cameras"]
+    for r, count in zip(cameras, rev["served_by_alpha"]["1.25"], strict=True):
+        assert count == r["served_by_alpha_eval"]
+        margins = (r["yaw_margin"] >= 10, r["height_margin"] >= 0.20,
+                   r["kmax_alpha"]["1.25"] >= 1.05)
+        if count < 2:
+            verdict = "ORPHANED"
+        elif all(margins):
+            verdict = "SERVABLE"
+        else:
+            verdict = "MARGINAL"
+        assert verdict == r["verdict"]
+        print(f"{r['name']:18} N = {count}  {verdict}")
+    print("\nSee README_S1.md for the current manuscript's result and figure mappings.")
 
 
 if __name__ == "__main__":

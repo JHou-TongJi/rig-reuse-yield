@@ -3,7 +3,7 @@
 The raw per-frame calibration files are not redistributed under the data-use
 agreement.  `data/rig_source.csv` ships the derived quantities the analysis
 needs -- per-camera focal length, raster, horizontal field of view, azimuth and
-elevation -- so that every result in the paper reproduces without them.
+elevation -- for the calibration-only calculations. Scene-dependent results use the replay records.
 """
 from __future__ import annotations
 
@@ -35,8 +35,8 @@ class Rig:
 
     @property
     def theta(self):
-        """Angular resolution, degrees per pixel, horizontally."""
-        return self.hfov / self.W
+        """Optical-axis pinhole sampling in degrees per pixel, for source eligibility."""
+        return np.degrees(1.0 / self.fx)
 
     def index(self, name):
         return self.names.index(name)

@@ -5,7 +5,7 @@ It runs on Linux, macOS and Windows.
 
 ## Requirements
 
-- Python 3.9 or newer
+- Python 3.10 or newer
 - NumPy (only third-party dependency of `rigreuse/`)
 - Matplotlib and pytest, for the figures and the test suite
 
@@ -50,7 +50,7 @@ export RIGREUSE_DATA=/path/to/private/data
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs the test suite on Python 3.9–3.12, executes
+`.github/workflows/ci.yml` runs the test suite on Python 3.10–3.12, executes
 both entry points, and checks that the shipped `results/results.json` still
 matches the manuscript's headline numbers. A release is cut only when that
 workflow is green on `main`.

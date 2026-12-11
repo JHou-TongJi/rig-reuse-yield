@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or its derived data, please cite the manuscript and the release."
 title: "rig-reuse-yield: geometric bounds on camera-corpus reuse for re-specified vehicle camera rigs"
 abstract: "Reference implementation of the lacing kernel, the focal-length admissibility rule, the reuse-yield functional, the re-lacing optimiser and the reconfiguration-feasibility certificate for a seven-camera surround rig. Reproduces every calibration-only number in the accompanying manuscript from two CSV files."
-version: 1.1.0
+version: 1.3.0
 license: Apache-2.0
 repository-code: "https://github.com/JHou-TongJi/rig-reuse-yield"
 keywords:
@@ -27,7 +27,7 @@ authors:
     affiliation: "School of Electrical Engineering and Automation, Anhui University"
 preferred-citation:
   type: article
-  title: "Camera-Corpus Reuse after Rig Redesign on an Unmanned Logistics Vehicle: Azimuthal Overlap, Reprojection and Independent Stereo Validation"
+  title: "A Geometric Bound on Camera-Corpus Reuse for Re-Specified Camera Rigs of Unmanned Logistics Delivery Vehicles"
   authors:
     - family-names: Hou
       given-names: Jue
