@@ -1,5 +1,6 @@
 """Reproduce the two virtual-control source-removal tables from integer counts."""
 import argparse
+import csv
 import json
 from pathlib import Path
 from statistics import mean
@@ -53,6 +54,31 @@ def fractions(row):
                 frame=row["frame"] / n, depth=row["depth"] / n, sample=sample / n)
 
 
+def export_tables(records, directory):
+    """Write the two article tables and both sets of per-camera fractions."""
+    directory.mkdir(parents=True, exist_ok=True)
+    for grid, number in GRIDS.items():
+        rows = [fractions(row) for row in records[grid]]
+        filename = "loco_320.json" if number == 4 else "loco.json"
+        (directory / filename).write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+        names = [r["name"].removeprefix("CAM_").replace("_", " ").title() for r in rows]
+        if number == 4:
+            header = ["Camera", "Frame loss (%)", "Depth loss (%)", "Sample loss (%)", "Sum (%)", "Yown (%)"]
+            values = [[r["frame"], r["depth"], r["sample"], 1 - r["Y1"], r["Y1"]] for r in rows]
+        else:
+            header = ["Camera", "Y at α = 1.0 (%)", "Y at α = 1.25 (%)",
+                      "Frame loss (%)", "Depth loss (%)", "Sample loss (%)"]
+            keys = ["Y1", "Y125", "frame", "depth", "sample"]
+            values = [[r[k] for k in keys] for r in rows]
+            values.append([mean(column) for column in zip(*values)])
+            names.append("Rig mean")
+        with (directory / f"table_{number}.csv").open("w", newline="", encoding="utf-8-sig") as output:
+            writer = csv.writer(output)
+            writer.writerow(header)
+            for name, fields in zip(names, values, strict=True):
+                writer.writerow([name, *(f"{100 * value:.1f}" for value in fields)])
+
+
 def report(records):
     for grid, table in GRIDS.items():
         rows = [fractions(row) for row in records[grid]]
@@ -68,6 +94,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private-root", type=Path, help="Operator inputs for a fresh geometric replay")
     parser.add_argument("--output", type=Path, help="Optional JSON export of the integer counts")
+    parser.add_argument("--export-dir", type=Path, help="Write Tables 4 and 12 and the two fraction files")
     args = parser.parse_args()
     if args.private_root:
         records = compute(args.private_root)
@@ -75,4 +102,6 @@ if __name__ == "__main__":
         records = json.loads(RECORDS.read_text(encoding="utf-8"))
     if args.output:
         args.output.write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
+    if args.export_dir:
+        export_tables(records, args.export_dir)
     report(records)

@@ -10,14 +10,7 @@ Reuse for Re-Specified Camera Rigs of Unmanned Logistics Delivery Vehicles* (sub
 
 ## The problem
 
-A low-speed unmanned logistics delivery vehicle is re-specified: cameras move, lenses change,
-rasters change. The camera corpus collected on the previous platform no longer
-matches. Reprojecting it is the usual response, but reprojection can only
-deliver what the corpus geometrically contains — and that ceiling is set by the
-rig, not by the algorithm or the scene.
-
-Two questions decide it, and both are answerable from the calibration file
-alone, before any driving:
+A new mount or lens changes which views a delivery vehicle needs. Whether earlier road recordings can supply these views depends on the available viewing directions, angular sampling and visibility of the scene. Calibration alone answers two preliminary questions.
 
 1. Is every azimuth the new platform needs covered by **more than one** source
    camera? (`rigreuse.lacing`)
@@ -26,13 +19,13 @@ alone, before any driving:
 
 ## Results
 
-### Second revision
+### Second revision (v1.4.0)
 
 The [display index](docs/SUBMISSION_INDEX.md) links all 18 tables and the 26 redistributable figures in results/round2. Image panels from the operator are described there. The tables in results/manuscript are from an earlier draft.
 
 Run the following from the repository root after installing requirements.txt.
 
-    python tools/source_removal.py
+    python tools/source_removal.py --export-dir rebuilt
     python tools/submission_tables.py
     python tools/check_submission.py
     python tools/figure_certificate.py
@@ -47,9 +40,11 @@ Both source-removal tables use the same sweep and poses in virtual control V. Ea
 
 Each row averages the seven camera fractions equally. The two-cell dilation covers a smaller angular area on the finer grid. The earlier combined visibility loss in results/loco.json is now split into frame and depth. Integer counts for both grids are in results/source_removal_counts.json. With operator inputs, run python tools/source_removal.py --private-root PATH --output counts.json to repeat the projection. The optional output contains aggregate counts.
 
+The export command rebuilds both CSV tables and their per-camera fractions. Compare the files in `rebuilt/` with [Table 4](results/round2/tables/table_4.csv), [Table 12](results/round2/tables/table_12.csv), [the 320 × 180 records](results/loco_320.json) and [the 480 × 270 records](results/loco.json). Table 4 sums losses before rounding. The two displayed totals for front-right and back-right can differ from the sum of the rounded terms by 0.1 percentage point.
+
 Table 18 and Figure 29 use a floor of 95% of strict as-built yield. Yaw, height and the strict focal interval use α = 1.0. The upper focal test and optical source count for the verdict use α = 1.25. The figure shows signed changes. The table lists magnitudes for each direction. These are single-setting screens on one scene. Validating predictions on an installed rig requires paired measurements.
 
-The KITTI check in Section 5.13 uses 24 frames in both directions on one stereo pair. Its 48 cases quantify a mean paired gap of 24.7 percentage points. Economic savings and changes in driving performance were outside the measured outcomes.
+The KITTI check in Section 5.13 (Table 13 and Figure 25) uses 24 frames in both directions on one stereo pair. Its 48 cases quantify a mean paired gap of 24.7 percentage points. Economic savings and changes in driving performance were outside the measured outcomes.
 
 ### Results on the reference rig
 

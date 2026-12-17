@@ -6,7 +6,7 @@ from statistics import mean
 
 import pytest
 
-from tools.source_removal import fractions
+from tools.source_removal import export_tables, fractions
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -61,3 +61,14 @@ def test_certificate_signed_intervals():
         assert cells[5:7] == [f"{abs(limit):.2f}" for limit in height["interval"]]
         assert cells[7] == f"{relaxed['interval'][1]:.2f}"
         assert cells[8].upper() == row["verdict"]
+
+
+@pytest.mark.parametrize("number,file", [(4, "loco_320.json"), (12, "loco.json")])
+def test_display_exports(tmp_path, number, file):
+    export_tables(load("source_removal_counts.json"), tmp_path)
+    assert json.loads((tmp_path / file).read_text(encoding="utf-8")) == load(file)
+    def cells(path):
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            return list(csv.reader(stream))
+    csv_name = f"table_{number}.csv"
+    assert cells(tmp_path / csv_name) == cells(RESULTS / "round2/tables" / csv_name)

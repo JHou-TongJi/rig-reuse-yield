@@ -2,6 +2,8 @@
 
 The tables contain the final displayed values and units. Use the underlying records and commands in the last column to audit the calculations. The published numerical graphics are exported from the final manuscript. Image-based fieldwork panels are identified separately. All paths are relative to the repository root.
 
+Run `python tools/source_removal.py --export-dir rebuilt` to reproduce the CSV and JSON files for Tables 4 and 12 from the archived integer counts.
+
 ## Tables
 
 | Table | Displayed values | Inputs and calculation |
@@ -9,7 +11,7 @@ The tables contain the final displayed values and units. Use the underlying reco
 | 1 | [CSV](../results/round2/tables/table_1.csv) | data/rig_source.csv; tools/submission_tables.py (optical scales and counts); rigreuse/lacing.py (directional shares) |
 | 2 | [CSV](../results/round2/tables/table_2.csv) | rigreuse/design_map.py and rigreuse/lacing.py (uniform-ring equations; pixel spacings are field averages) |
 | 3 | [CSV](../results/round2/tables/table_3.csv) | results/yield_reference.json; results/replay_geometry.json (V); data/coverage.csv (measured R1/R2). Use the manuscript’s mixed-grid convention for the displayed premium. |
-| 4 | [CSV](../results/round2/tables/table_4.csv) | Run python tools/source_removal.py with results/source_removal_counts.json. 320 × 180, strict sampling. |
+| 4 | [CSV](../results/round2/tables/table_4.csv) | Run python tools/source_removal.py with results/source_removal_counts.json. 320 × 180, strict sampling. See [loco_320.json](../results/loco_320.json). Totals use unrounded values. |
 | 5 | [CSV](../results/round2/tables/table_5.csv) | data/audit/rig_frame40/current_rig_report.json; results/ext_results.json (sources_R2). Raw-candidate fractions can overlap. |
 | 6 | [CSV](../results/round2/tables/table_6.csv) | data/audit/shifted_pose_21/report_21_cases.json; results/numbers.json (bands, cases_all) |
 | 7 | [CSV](../results/round2/tables/table_7.csv) | results/ext_results.json (per_camera_21, disocclusion_slopes); results/numbers.json (percam21) |
@@ -17,7 +19,7 @@ The tables contain the final displayed values and units. Use the underlying reco
 | 9 | [CSV](../results/round2/tables/table_9.csv) | data/rig_source.csv; tools/submission_tables.py (unrounded reciprocal focal length, six optical thresholds) |
 | 10 | [CSV](../results/round2/tables/table_10.csv) | data/audit/coverage_80frame/; results/ext_results.json (series80_stats) |
 | 11 | [CSV](../results/round2/tables/table_11.csv) | results/figure_inputs/virtual_plot_totals.json (range_counts_target_by_band); tools/derive_figure_inputs.py with operator inputs |
-| 12 | [CSV](../results/round2/tables/table_12.csv) | Run python tools/source_removal.py with results/source_removal_counts.json. 480 × 270, strict and relaxed yields. The three losses use strict sampling. See results/loco.json. |
+| 12 | [CSV](../results/round2/tables/table_12.csv) | Run python tools/source_removal.py with results/source_removal_counts.json. 480 × 270, strict and relaxed yields. The three losses use strict sampling. See [loco.json](../results/loco.json). |
 | 13 | [CSV](../results/round2/tables/table_13.csv) | results/kitti_external.json; tools/check_submission.py (48 directed pairs), tools/analysis/kitti_external.py with KITTI inputs |
 | 14 | [CSV](../results/round2/tables/table_14.csv) | results/respec_results.json (yaw); results/numbers.json (yaw_half) |
 | 15 | [CSV](../results/round2/tables/table_15.csv) | results/pitch_local_x.json; tools/submission_tables.py (all per-target values and both means); tools/revision_checks.py --pitch-private-root PATH to repeat from source geometry |
