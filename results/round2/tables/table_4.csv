@@ -1,0 +1,8 @@
+﻿Camera,Frame loss (%),Depth loss (%),Sample loss (%),Sum (%),Yown (%)
+Back Left,77.7,0.3,0.0,78.0,22.0
+Front Left,47.5,3.1,0.9,51.5,48.5
+Front Right,43.5,4.6,1.2,49.4,50.6
+Back Right,78.0,0.5,0.0,78.4,21.6
+Back,40.7,18.0,41.3,100.0,0.0
+Front Wide,27.2,4.4,60.7,92.3,7.7
+Front Narrow,0.0,56.5,43.5,100.0,0.0

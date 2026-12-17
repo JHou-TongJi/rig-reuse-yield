@@ -1,0 +1,132 @@
+{
+  "320x180": [
+    {
+      "name": "CAM_BACK_LEFT",
+      "n": 33725,
+      "full": 33277,
+      "strict": 7428,
+      "relaxed": 7428,
+      "frame": 26206,
+      "depth": 91
+    },
+    {
+      "name": "CAM_FRONT_LEFT",
+      "n": 45278,
+      "full": 44795,
+      "strict": 21961,
+      "relaxed": 22376,
+      "frame": 21500,
+      "depth": 1402
+    },
+    {
+      "name": "CAM_FRONT_RIGHT",
+      "n": 27548,
+      "full": 26521,
+      "strict": 13941,
+      "relaxed": 14285,
+      "frame": 11996,
+      "depth": 1267
+    },
+    {
+      "name": "CAM_BACK_RIGHT",
+      "n": 22151,
+      "full": 21373,
+      "strict": 4776,
+      "relaxed": 4776,
+      "frame": 17269,
+      "depth": 106
+    },
+    {
+      "name": "CAM_BACK",
+      "n": 28807,
+      "full": 27784,
+      "strict": 0,
+      "relaxed": 0,
+      "frame": 11728,
+      "depth": 5185
+    },
+    {
+      "name": "CAM_FRONT_WIDE",
+      "n": 54963,
+      "full": 51157,
+      "strict": 4244,
+      "relaxed": 4244,
+      "frame": 14943,
+      "depth": 2402
+    },
+    {
+      "name": "CAM_FRONT_NARROW",
+      "n": 15557,
+      "full": 14131,
+      "strict": 0,
+      "relaxed": 0,
+      "frame": 0,
+      "depth": 8797
+    }
+  ],
+  "480x270": [
+    {
+      "name": "CAM_BACK_LEFT",
+      "n": 37660,
+      "full": 37391,
+      "strict": 9554,
+      "relaxed": 9554,
+      "frame": 27981,
+      "depth": 125
+    },
+    {
+      "name": "CAM_FRONT_LEFT",
+      "n": 48185,
+      "full": 47785,
+      "strict": 25047,
+      "relaxed": 25462,
+      "frame": 21950,
+      "depth": 773
+    },
+    {
+      "name": "CAM_FRONT_RIGHT",
+      "n": 34155,
+      "full": 33177,
+      "strict": 18611,
+      "relaxed": 18964,
+      "frame": 13981,
+      "depth": 1210
+    },
+    {
+      "name": "CAM_BACK_RIGHT",
+      "n": 28083,
+      "full": 27538,
+      "strict": 6674,
+      "relaxed": 6674,
+      "frame": 21308,
+      "depth": 101
+    },
+    {
+      "name": "CAM_BACK",
+      "n": 33242,
+      "full": 32324,
+      "strict": 0,
+      "relaxed": 0,
+      "frame": 13940,
+      "depth": 3490
+    },
+    {
+      "name": "CAM_FRONT_WIDE",
+      "n": 65223,
+      "full": 61494,
+      "strict": 7813,
+      "relaxed": 7813,
+      "frame": 15181,
+      "depth": 2122
+    },
+    {
+      "name": "CAM_FRONT_NARROW",
+      "n": 16856,
+      "full": 15724,
+      "strict": 0,
+      "relaxed": 0,
+      "frame": 0,
+      "depth": 6572
+    }
+  ]
+}

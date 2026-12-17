@@ -1,3 +1,5 @@
+> Historical notes for an earlier draft. For the second revision, use the [current display index](docs/SUBMISSION_INDEX.md).
+
 # Supplementary File S1
 ## Reproducing the WEVJ camera-corpus revision
 

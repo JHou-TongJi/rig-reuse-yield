@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def table(number):
-    with (ROOT / "submission/tables" / f"table_{number}.csv").open(encoding="utf-8-sig", newline="") as f:
+    with (ROOT / "results/round2/tables" / f"table_{number}.csv").open(encoding="utf-8-sig", newline="") as f:
         return list(csv.reader(f))
 
 
@@ -24,7 +24,7 @@ def test_calibration_and_eligibility_tables():
     for i, row in enumerate(table(1)[1:]):
         assert row[5] == f"{np.degrees(angles[i]):.5f}"
         assert row[-1] == f"{np.count_nonzero(angles <= angles[i])}/7"
-    header, *targets = table("8b")
+    header, *targets = table("9")
     for i, target in enumerate(targets):
         for alpha, count in zip(header[1:], target[1:], strict=True):
             assert int(count) == np.count_nonzero(angles <= float(alpha) * angles[i])
@@ -32,7 +32,7 @@ def test_calibration_and_eligibility_tables():
 
 def test_signed_pitch_table():
     result = json.loads((ROOT / "results/pitch_local_x.json").read_text(encoding="utf-8"))
-    rows = table("11b")
+    rows = table("15")
     assert len(rows) == 16 and rows[8][0] == "α = 1.25"
     for start, alpha in [(1, "1.0"), (9, "1.25")]:
         for row, angle in zip(rows[start:start + 7], (-10, -5, -2, 0, 2, 5, 10), strict=True):

@@ -25,21 +25,13 @@ exactly.
 
 ## Revision results added in the major revision
 
-`rev14.py` computes the four analyses the reviewers asked for and writes
-`rev14.json` and `loco.json`. Neither needs scene data except for the two
-scene-dependent quantities (the re-lacing yield and the by-range breakdown).
-
-`results/loco.json` — leave-one-camera-out yield for each of the seven
-cameras, at `alpha = 1.0` and `alpha = 1.25`. For each camera the corpus map
-is rebuilt from the other six and `serve` is computed for the held-out
-camera's target. Rig-mean per-camera yield is 23.9% at α = 1 and 24.2% at α = 1.25. The
-front-narrow telephoto and the back camera both fall to 0.0%.
+Run `python tools/source_removal.py` to reconstruct the two grid-specific loss partitions from the aggregate counts. The optional `--private-root` argument enables projection from the operator files. In `results/loco.json` the frame and depth columns now record distinct events. The strict and relaxed yields average 23.9% and 24.2% on the 480 × 270 grid.
 
 `results/rev14.json` — four blocks:
 
     served_by_alpha   served-by count per camera at alpha = 1.0 to 2.0
     theta_gaps        nearest-resolution neighbour and rank order per camera
-    pitch             per-alpha sweep; Table 11b uses the equivalent per-angle record results/pitch_local_x.json (local horizontal axis)
+    pitch             per-alpha sweep; Table 15 uses the equivalent per-angle record results/pitch_local_x.json (local horizontal axis)
     by_range          single-source fraction per target in four range bands
     relace_yield      scene-dependent yield under azimuth re-lacing at 10/20/30 deg
 
@@ -52,11 +44,11 @@ its verdict.
 
     python tools/analysis/reproduce_revision.py
 
-prints Table 10b (LOCO), Table 8b (alpha sensitivity), Table 11b (pitch
+prints Table 12 (LOCO), Table 9 (alpha sensitivity), Table 15 (pitch
 sweep), the by-range table and the re-lacing yield line, reading only
 `results/loco.json`, `results/rev14.json` and `results/certificate.json`.
 
-## External-rig validation (Section 5.12, Table 10c)
+## External-rig validation (Section 5.13, Table 13)
 
     python tools/analysis/kitti_external.py --root /path/to/kitti --output results/kitti_external.json
 

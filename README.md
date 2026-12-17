@@ -1,9 +1,6 @@
 # Reuse yield and the lacing constraint
 
-Exact, calibration-only analysis of how much of a camera's view a recorded
-multi-camera corpus can still evidence after a vehicle's sensor rig is
-re-specified — and the geometry that sets that limit before any data is
-collected.
+Calibration determines which directions overlap and which cameras meet a sampling threshold. Estimating surface support also requires scene geometry.
 
 This repository accompanies the manuscript *A Geometric Bound on Camera-Corpus
 Reuse for Re-Specified Camera Rigs of Unmanned Logistics Delivery Vehicles* (submitted to
@@ -29,35 +26,30 @@ alone, before any driving:
 
 ## Results
 
-### Major-revision analyses (reviewer round 1)
+### Second revision
 
-For the current numbered displays, see [the submission index](docs/SUBMISSION_INDEX.md). Table 11b uses the camera-local horizontal-axis sweep in results/pitch_local_x.json. Its strict macro means are 86.87%, 96.92% and 82.64% at −10°, 0° and +10°. Run:
+The [display index](docs/SUBMISSION_INDEX.md) links all 18 tables and the 26 redistributable figures in results/round2. Image panels from the operator are described there. The tables in results/manuscript are from an earlier draft.
 
-    python tools/analysis/reproduce_revision.py
+Run the following from the repository root after installing requirements.txt.
 
-- `results/loco.json` — leave-one-camera-out yield (Table 10b): rig mean 23.9%
-  at alpha=1.0 (24.2% at 1.25) versus 96.9% with the same-name source; the
-  front-narrow telephoto and the back camera fall to 0.0%.
-- `results/rev14.json` — alpha sensitivity of the served-by count, Table 8b
-  (all four surround cameras have seven eligible sources by alpha = 1.05), the by-range breakdown, and
-  the re-lacing scene-dependent yield cost (96.92% -> 96.30% at +-10 deg).
-- `results/certificate.json` — the feasibility certificate, Table 14, at
-  alpha_eval = 1.25: 2 servable, 4 marginal, 1 orphaned (front-narrow, height
-  margin 0.099 m < 0.2 m).
-- `results/kitti_external.json` — the external-rig validation, Section 5.12 and
-  Table 10c. The framework is run unchanged on the KITTI raw colour stereo pair
-  (2011_09_26, drives 0005/0013/0091, 48 camera cases), a vehicle and a
-  calibration it was not fitted to. The angular footprints overlap completely.
-  Geometric and photometric shares are 93.4% and 68.6% of target-visible returns; over the raster overlap the same
-  photometric check gives 73.2% and an overstatement of 20.2 points instead of
-  24.7. The geometric prediction ranks the 48 cases at Pearson 0.78 and
-  Spearman 0.72 on the surface denominator. That bias is stable across seven
-  visibility-parameter settings. Reproduce with
+    python tools/source_removal.py
+    python tools/submission_tables.py
+    python tools/check_submission.py
+    python tools/figure_certificate.py
+    python -m pytest -q
 
-      python tools/analysis/kitti_external.py --root /path/to/kitti --output out.json
+Both source-removal tables use the same sweep and poses in virtual control V. Each unsupported return belongs to one loss category. A return outside every other frustum incurs frame loss. A return within a frustum but invisible in every remaining view incurs depth loss. A visible return without an eligible source incurs sample loss. The rest contribute to yield.
 
-  Raw KITTI inputs are available from the benchmark under its own licence. `tests/test_external.py` checks the released summary
-  without needing the archive.
+| Table | Grid | Frame loss | Depth loss | Sample loss | Strict yield |
+|---|---|---:|---:|---:|---:|
+| 4 | 320 × 180 | 44.94% | 12.48% | 21.09% | 21.49% |
+| 12 | 480 × 270 | 43.12% | 8.37% | 24.57% | 23.94% |
+
+Each row averages the seven camera fractions equally. The two-cell dilation covers a smaller angular area on the finer grid. The earlier combined visibility loss in results/loco.json is now split into frame and depth. Integer counts for both grids are in results/source_removal_counts.json. With operator inputs, run python tools/source_removal.py --private-root PATH --output counts.json to repeat the projection. The optional output contains aggregate counts.
+
+Table 18 and Figure 29 use a floor of 95% of strict as-built yield. Yaw, height and the strict focal interval use α = 1.0. The upper focal test and optical source count for the verdict use α = 1.25. The figure shows signed changes. The table lists magnitudes for each direction. These are single-setting screens on one scene. Validating predictions on an installed rig requires paired measurements.
+
+The KITTI check in Section 5.13 uses 24 frames in both directions on one stereo pair. Its 48 cases quantify a mean paired gap of 24.7 percentage points. Economic savings and changes in driving performance were outside the measured outcomes.
 
 ### Results on the reference rig
 
@@ -71,24 +63,11 @@ two CSVs in `data/`.
 | Azimuth observed by exactly one camera | 229.6° of 360° |
 | Azimuthal field held vs. ring size | 503.4° for a 360° ring (factor 1.40) |
 | Camera-equivalents of independent coverage | 3.2 of 7 cameras |
-| Same-name premium (mean) | 75.4 percentage points |
-| Cameras with zero cross-camera yield | 3 of 7 |
+| Same-name premium (archived mixed-grid mean) | 75.4 percentage points |
+| Cameras with zero cross-camera yield | 2 of 7 |
 | Cameras able to serve the telephoto | 1 of 7 (itself) |
 
-Three findings:
-
-- **The ring is unevenly laced.** Consecutive cameras are separated by 81.8° and
-  80.6° against a uniform baseline of 51.4°, so two azimuth bands carry no
-  cross-camera support at any range. Meanwhile two cameras are 0.3° apart with
-  one frustum entirely inside the other and are fully duplicated.
-- **The same-name premium dominates reported coverage.** On a re-posed copy of
-  the same rig, 75.4 points of the reported coverage exist only because the
-  camera being reconstructed was itself in the input. That is what a platform
-  change removes.
-- **A focal-length rule orphans the telephoto.** A target camera can be served
-  only by corpus cameras at least as fine. The rig's f = 7340 px camera is
-  served by itself alone, and no baseline, model or completion method can
-  change that.
+The nearest two seams have 1.29° and 1.66° of overlap. The archived comparison uses the full corpus at 480 × 270 and the reduced corpus at 320 × 180. At a common 320 × 180 the mean premium is 74.3 points. The telephoto has only one eligible source at all tested optical thresholds.
 
 ## Validation against a reprojection audit
 

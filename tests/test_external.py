@@ -1,4 +1,4 @@
-"""Checks on the external-rig validation (Section 5.12, Table 10c).
+"""Checks on the external-rig validation (Section 5.13, Table 13).
 
 These tests do not need the KITTI archive, which is not redistributed. They
 check the released summary for internal consistency and for the properties the

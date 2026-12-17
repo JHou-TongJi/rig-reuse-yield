@@ -44,11 +44,11 @@ def check():
         expected = "ORPHANED" if count < 2 else "SERVABLE" if passed else "MARGINAL"
         assert expected == target["verdict"]
     print("Table 1, optical-axis sampling (degrees/pixel):", [round(math.degrees(t), 5) for t in angles])
-    print("Table 8b, counts in source-table order:", counts)
-    print("Table 11b: alpha, signed pitch (degrees), macro mean, seven target yields (%)")
+    print("Table 9, counts in source-table order:", counts)
+    print("Table 15: alpha, signed pitch (degrees), macro mean, seven target yields (%)")
     for alpha, angle, values in pitch():
         print(alpha, angle, *(f"{v:.2f}" for v in values))
-    print("Table 14:", [r["verdict"] for r in screen])
+    print("Table 18:", [r["verdict"] for r in screen])
 
 
 if __name__ == "__main__":

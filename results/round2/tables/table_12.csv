@@ -1,0 +1,9 @@
+﻿Camera,Y at α = 1.0 (%),Y at α = 1.25 (%),Frame loss (%),Depth loss (%),Sample loss (%)
+Back Left,25.4,25.4,74.3,0.3,0.0
+Front Left,52.0,52.8,45.6,1.6,0.9
+Front Right,54.5,55.5,40.9,3.5,1.0
+Back Right,23.8,23.8,75.9,0.4,0.0
+Back,0.0,0.0,41.9,10.5,47.6
+Front Wide,12.0,12.0,23.3,3.3,61.5
+Front Narrow,0.0,0.0,0.0,39.0,61.0
+Rig mean,23.9,24.2,43.1,8.4,24.6
